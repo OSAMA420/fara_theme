@@ -32,3 +32,6 @@ Saari .md files `md/` folder mein rakhni hain (feature ki files `md/<feature>/` 
 ## Aur docs
 - `md/FARA-HANDOVER.md`: theme setup, deploy script aur purane features (aakhri update Aug 2026).
 - `md/landing-1212/CLAUDE.md`: 12.12 landing page.
+
+## Local preview
+- Pehle local: `.\dev.ps1` (hot-reload http://127.0.0.1:9292, live store ko nahi chhoota). Theek lage to Osama se poochna, phir deploy.

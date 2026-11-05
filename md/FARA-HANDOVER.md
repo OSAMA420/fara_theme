@@ -15,7 +15,8 @@ Aakhri update: 2026-08-24
 | **Live theme** | `unsen-v1-9-3-1` — **#144548528304** |
 | Dev theme | `Development (98cf40-Fara-Osama)` — #150036283568 (updated 2026-10-03; older dev themes get replaced from time to time — if this ID 404s, run `shopify theme list --store=faralondon.myshopify.com` to find the current `[development]` one) |
 | Backup theme | `BACKUP live before feature-highlights 2026-08-07` — #146901926064 |
-| Local folder | `Desktop/local_theme_fara` |
+| Local folder | `Desktop/fara_development/fara_theme` |
+| Local preview | `.\dev.ps1` → http://127.0.0.1:9292 |
 | GitHub | `github.com/OSAMA420/fara_theme` (branch `main`) |
 | Theme base | T4S / Unsen (vendor theme, ~520 files) |
 
