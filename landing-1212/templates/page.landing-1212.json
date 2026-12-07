@@ -1,0 +1,93 @@
+{
+  "layout": "landing-1212",
+  "sections": {
+    "nav": {
+      "type": "landing-1212-nav"
+    },
+    "hero": {
+      "type": "landing-1212-hero",
+      "blocks": {
+        "gorgeous_wood": {
+          "type": "tile",
+          "settings": {
+            "name": "Gorgeous",
+            "link": "shopify://products/gorgeous-perfume-for-women",
+            "asset": "l1212-gorgeous-wood.webp",
+            "feature": false
+          }
+        },
+        "jour": {
+          "type": "tile",
+          "settings": {
+            "name": "Jour",
+            "link": "shopify://products/jour-perfume",
+            "asset": "l1212-jour.webp",
+            "feature": false
+          }
+        },
+        "floral": {
+          "type": "tile",
+          "settings": {
+            "name": "Floral Garden",
+            "link": "shopify://products/floral-garden-perfumes",
+            "asset": "l1212-floral-garden.webp",
+            "feature": false
+          }
+        },
+        "oud": {
+          "type": "tile",
+          "settings": {
+            "name": "Oud Gold",
+            "link": "shopify://products/oud-gold-perfume-for-men",
+            "asset": "l1212-oud-gold.webp",
+            "feature": true
+          }
+        },
+        "florascent": {
+          "type": "tile",
+          "settings": {
+            "name": "Florascent",
+            "link": "shopify://products/florascent-floral-perfumes-for-women",
+            "asset": "l1212-florascent.webp",
+            "feature": false
+          }
+        },
+        "pour": {
+          "type": "tile",
+          "settings": {
+            "name": "Pour Homme",
+            "link": "shopify://products/pour-homme-perfume-for-men",
+            "asset": "l1212-pour-homme.webp",
+            "feature": false
+          }
+        },
+        "gorgeous_blue": {
+          "type": "tile",
+          "settings": {
+            "name": "Gorgeous",
+            "link": "shopify://products/gorgeous-perfume-for-women",
+            "asset": "l1212-gorgeous-blue.webp",
+            "feature": false
+          }
+        }
+      },
+      "block_order": [
+        "gorgeous_wood",
+        "jour",
+        "floral",
+        "oud",
+        "florascent",
+        "pour",
+        "gorgeous_blue"
+      ],
+      "settings": {
+        "word_a": "FA'RA",
+        "word_b": "12.12"
+      }
+    }
+  },
+  "order": [
+    "nav",
+    "hero"
+  ]
+}

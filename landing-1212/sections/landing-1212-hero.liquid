@@ -1,0 +1,53 @@
+{%- comment -%} 12.12 hero: naam ubharta hai, beech mein photo khulti hai, phir baqi photos upar se utarti hain. {%- endcomment -%}
+<div class="hx" data-hx>
+  <script>
+    (function (el) {
+      el.classList.add('is-loading');
+      setTimeout(function () { el.classList.remove('is-loading'); }, 4000); // JS na chale to bhi content dikhe
+    })(document.currentScript.parentNode);
+  </script>
+
+  <div class="hx-strip">
+    {%- for block in section.blocks -%}
+      <a class="hx-tile{% if block.settings.feature %} is-feature{% endif %}" href="{{ block.settings.link | default: '#' }}" aria-label="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}>
+        <span class="hx-pic">
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.name | escape }}">
+          {%- else -%}
+            <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.name | escape }}">
+          {%- endif -%}
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+
+  <h1 class="hx-word" aria-label="{{ section.settings.word_a | escape }} {{ section.settings.word_b | escape }}">
+    <span class="hx-a" aria-hidden="true"><i>{{ section.settings.word_a | escape }}</i></span>
+    <span class="hx-b" aria-hidden="true"><i>{{ section.settings.word_b | escape }}</i></span>
+  </h1>
+</div>
+
+<script src="{{ 'landing-1212-hero.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "12.12 hero",
+  "settings": [
+    { "type": "text", "id": "word_a", "label": "Bara naam (pehla lafz)", "default": "FA'RA" },
+    { "type": "text", "id": "word_b", "label": "Bara naam (italic lafz)", "default": "12.12" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Photo",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Naam" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Photo (4:5)" },
+        { "type": "text", "id": "asset", "label": "Ya theme asset file ka naam" },
+        { "type": "checkbox", "id": "feature", "label": "Beech wali bari photo", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}
