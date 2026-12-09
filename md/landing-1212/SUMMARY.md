@@ -83,5 +83,8 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 - [ ] 12.12: hero banner 'SAVE FLAT 20% OFF' likha hai; 100ML par 20% asal mein laga hai ya nahi, confirm karna.
 - [ ] 12.12: Wild par 50% asal mein lagana (price 3,900 + compare 7,800 ya Osama ka tareeqa); tab spotlight par badge dikhega.
 - [ ] 12.12 bag window: Giftkarte gift card voucher hissa (asli site jaisa) — Osama ke faisle ka intezar (md\/landing-1212\/MEMORY.md dekhein).
-- [ ] 12.12: BaadMay badge landing cards par (haan ka intezar). Giftkarte HOLD.
+- [x] 12.12: BaadMay badge landing cards par lag gaya (10 Dec, sirf local test; preview/live par abhi nahi gaya). Giftkarte HOLD.
+- [x] 12.12: Judge.me stars + review count landing cards par lag gaye (10 Dec, sirf local test; preview/live par abhi nahi gaya).
+- [x] 12.12: Header mein search bar (predictive suggestions) lag gayi (10 Dec, sirf local test; preview/live par abhi nahi gaya).
+- [x] 12.12: Announcement bar (asli site jaisa, sabse upar, 3 messages) lag gayi (10 Dec, sirf local test; preview par abhi nahi).
 - [ ] 12.12: iPhone par card tap asli device par test karwana (hover fix lag chuka preview par).

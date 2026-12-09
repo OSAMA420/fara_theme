@@ -195,7 +195,8 @@
     function movePill() {
       const tab = tabs[active];
       pill.style.width = tab.offsetWidth + 'px';
-      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+      pill.style.height = tab.offsetHeight + 'px';
+      pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`; // tabs mobile par 2 rows mein bhi aa sakte hain
       // mobile par chuna hua tab nazar mein rahe
       wrap.scrollTo({ left: tab.offsetLeft - (wrap.clientWidth - tab.offsetWidth) / 2, behavior: reduce || first ? 'auto' : 'smooth' });
     }

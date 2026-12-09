@@ -18,6 +18,16 @@
     </div>
   </div>
 
+  <div class="ts-wrap" data-search-wrap>
+    <form class="top-search" role="search" action="{{ routes.search_url }}" method="get" data-suggest-url="{{ routes.predictive_search_url | default: '/search/suggest' }}" data-all-label="See all results">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search perfumes, bundles..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search" aria-autocomplete="list" aria-controls="l1212-results" enterkeyhint="search">
+      <input type="hidden" name="type" value="product">
+      <button class="ts-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="ts-results" id="l1212-results" role="listbox" hidden></div>
+    </form>
+  </div>
+
   <nav class="lq" aria-label="Main">
     <div class="lq-scroll">
       <div class="lq-track">
@@ -54,6 +64,7 @@
 </header>
 
 <script src="{{ 'landing-1212-nav.js' | asset_url }}" defer></script>
+<script src="{{ 'landing-1212-search.js' | asset_url }}" defer></script>
 
 {% schema %}
 { "name": "12.12 nav", "settings": [] }

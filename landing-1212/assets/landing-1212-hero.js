@@ -103,10 +103,22 @@
     });
   }
 
+  // Header (announcement bar + nav) ki asli oonchai: CSS hero ko "screen minus header" ke andar rakhta hai,
+  // taake desktop par tiles aur 12.12 naam ek hi screen mein aayen.
+  function measureChrome() {
+    const an = document.querySelector('[data-an]');
+    const nav = document.querySelector('[id$="__nav"]');
+    const h = (an && !an.hidden ? an.getBoundingClientRect().height : 0) + (nav ? nav.getBoundingClientRect().height : 0);
+    if (h) document.documentElement.style.setProperty('--chrome-h', Math.round(h) + 'px');
+  }
+  function refit() { measureChrome(); fit(); }
+
+  measureChrome(); // layout pehle hi sahi size le (intro se pehle)
   ready().then(() => {
-    fit();
+    refit();
     hero.classList.remove('is-loading');
     if (!reduce && hero.animate && scrollY < 80) intro();
-    addEventListener('resize', fit);
+    addEventListener('resize', refit);
+    document.addEventListener('l1212:chrome', refit); // announcement bar band hone par
   });
 })();

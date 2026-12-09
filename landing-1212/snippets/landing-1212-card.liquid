@@ -17,10 +17,17 @@
   </a>
   <div class="co-info">
     <h3 class="co-name"><a href="{{ product.url }}">{{ product.title | split: ' | ' | first | truncate: 36 | escape }}</a></h3>
+    {%- comment -%} Judge.me stars: asli site ke collection cards jaisa (jdgm-preview-badge + product.metafields.judgeme.badge). Judge.me ka app embed content_for_header se load hota hai. {%- endcomment -%}
+    <div class="jdgm-widget jdgm-preview-badge co-stars" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.badge }}</div>
     <p class="co-price">
       {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
       <span>{% if product.price_varies %}From {% endif %}{{ product.price | money_without_trailing_zeros }}</span>
     </p>
+    {%- comment -%} BaadMay badge: asli site ke collection cards jaisa (theme ka apna widget, sirf price <= Rs 20,000 par). Assets layout mein load hote hain. {%- endcomment -%}
+    {%- assign baadmay_price = product.selected_or_first_available_variant.price | divided_by: 100 -%}
+    {%- if baadmay_price <= 20000 -%}
+      {% render 'baadmay-collection-widget', product: product, class: 'collection-widget' %}
+    {%- endif -%}
   </div>
   <div class="co-actions">
     {%- if single -%}

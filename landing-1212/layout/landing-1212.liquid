@@ -7,11 +7,13 @@
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'baadmay-styles.css' | asset_url }}">
   {{ content_for_header }}
 </head>
 <body class="l1212">
   {{ content_for_layout }}
   {% render 'landing-1212-drawer' %}
+  <script src="{{ 'baadmay-scripts.js' | asset_url }}" defer></script>
   <script src="{{ 'landing-1212-voice.js' | asset_url }}" data-voice="{{ 'landing-1212-voice.mp3' | asset_url }}" data-delay="4000" defer></script>
 </body>
 </html>

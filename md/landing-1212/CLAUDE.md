@@ -10,4 +10,4 @@ Pehle `MEMORY.md` (Osama ki pasand + technical notes) aur `SUMMARY.md` (status) 
 - Hero tiles: bayen Gorgeous, Floral Garden, Florascent | beech mein Sale Poster (ratio 0.751, CSS mein 0.751) | dayen Wild, Pour Homme, Nuit. Beech ka ratio badle to CSS ke 3 jagah (--feat-w, mobile calc) bhi badlo.
 - Hover effects sirf `@media (hover: hover) and (pointer: fine)` mein rakho (iPhone par pehla tap hover banta hai aur link nahi khulta). Naya :hover effect is block ke bahar mat likho.
 - Cards par View button nahi; sirf Add to bag / Choose option.
-- ON HOLD: Giftkarte (bag drawer). Pending haan ka intezar: BaadMay badge cards par.
+- ON HOLD: Giftkarte (bag drawer). BaadMay badge cards par LAG GAYA (10 Dec, local test).

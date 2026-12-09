@@ -4,3 +4,8 @@
 
 # Local editor and tooling state
 .claude/
+
+# Product export archives (data, not theme files)
+*.zip
+# Order packing lists (customer data)
+*.pdf

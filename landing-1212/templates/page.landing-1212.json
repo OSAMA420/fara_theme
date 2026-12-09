@@ -1,6 +1,41 @@
 {
   "layout": "landing-1212",
   "sections": {
+    "announcement": {
+      "type": "landing-1212-announcement",
+      "blocks": {
+        "offer": {
+          "type": "message",
+          "settings": {
+            "text": "✨ Special Offer! Use code [code] at checkout & enjoy Flat 10% OFF on your order! 🛒💨",
+            "code": "FARA-FAMILY"
+          }
+        },
+        "shipping": {
+          "type": "message",
+          "settings": {
+            "text": "Free Shipping! Order 3,950+ & enjoy free delivery"
+          }
+        },
+        "stores": {
+          "type": "message",
+          "settings": {
+            "text": "Available at 65+ stores nationwide | Find a Store –",
+            "link_label": "Locate Us",
+            "link": "shopify://pages/locate-us"
+          }
+        }
+      },
+      "block_order": [
+        "offer",
+        "shipping",
+        "stores"
+      ],
+      "settings": {
+        "show": true,
+        "interval": 3.5
+      }
+    },
     "nav": {
       "type": "landing-1212-nav"
     },
@@ -229,6 +264,7 @@
     }
   },
   "order": [
+    "announcement",
     "nav",
     "hero",
     "divider",

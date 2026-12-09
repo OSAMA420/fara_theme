@@ -12,7 +12,7 @@ body.l1212 {
   color: var(--ink);
   font-family: Inter, system-ui, sans-serif;
 }
-.l1212 .shopify-section:first-of-type {
+.l1212 .shopify-section[id$="__nav"] { /* sirf nav sticky; announcement bar upar scroll ho kar chali jati hai */
   position: sticky;
   top: 0;
   z-index: 10;
@@ -261,7 +261,15 @@ body.l1212 {
 @media (min-width: 701px) {
   .hx-word.has-logo { margin-top: .07em; padding-bottom: .26em; }
   .hx-word.has-logo .hx-a img { margin-bottom: -.185em; }
-  .hx:has(.has-logo) { --feat-h: min(38vw, 52vh); --side-h: min(18vw, 25vh); }
+  /* hero (tiles + 12.12 naam) header ke neeche bachi screen ke andar: naam aur tiles ek hi screen mein.
+     hero ki oonchai ~ 1.45 x --feat-h (naam tiles ke neeche). --chrome-h JS naapti hai (announcement + nav). */
+  .hx:has(.has-logo) {
+    --vh100: 100vh;
+    --avail: max(250px, calc(var(--vh100) - var(--chrome-h, 290px)));
+    --feat-h: min(38vw, 52vh, calc(var(--avail) / 1.45));
+    --side-h: min(18vw, 25vh, calc(var(--feat-h) * 0.48));
+  }
+  @supports (height: 100svh) { .hx:has(.has-logo) { --vh100: 100svh; } }
 }
 @media (max-width: 700px) {
   .hx-word.has-logo .hx-a { margin-bottom: .12em; }
@@ -457,14 +465,14 @@ body.l1212::after {
 }
 .co-pill { /* sarakne wali kaali goli */
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 0;
   left: 0;
   width: 0;
+  height: 44px; /* JS tab ki height se badalti hai */
   border-radius: 999px;
   background: #0b0b0c;
   box-shadow: 0 8px 18px rgba(0, 0, 0, .28);
-  transition: transform .6s cubic-bezier(.65, 0, .35, 1), width .6s cubic-bezier(.65, 0, .35, 1);
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1), width .6s cubic-bezier(.65, 0, .35, 1), height .6s cubic-bezier(.65, 0, .35, 1);
 }
 .co-tab {
   position: relative;
@@ -507,6 +515,23 @@ body.l1212::after {
 .co-name a { color: inherit; text-decoration: none; }
 .co-price { margin: 8px 0 0; font: 500 14px Inter, sans-serif; color: #2a2a2f; }
 .co-price s { margin-right: 8px; color: #8c8c93; }
+/* Judge.me stars card ke beech mein (khali ho to jagah nahi leta) */
+.co-info .co-stars { margin: 6px 0 0; text-align: center; line-height: 1; }
+.co-info .co-stars:empty { display: none; }
+.co-info .co-stars .jdgm-prev-badge { white-space: nowrap; }
+.co-info .co-stars .jdgm-star { color: #B8860B !important; } /* gehra gold (Judge.me ka asli #C9B212 landing par thora tez tha) */
+.co-info .co-stars .jdgm-prev-badge__text { font-size: 12px; }
+@media (max-width: 480px) { .co-info .co-stars .jdgm-star { font-size: 11px; } .co-info .co-stars .jdgm-prev-badge__text { font-size: 11px; } }
+/* BaadMay badge (theme ka widget) card ke beech mein */
+.co-info .baadmay-gateway-wrapper.collection-widget { margin: 8px 0 2px; }
+.co-info .baadmay-gateway-wrapper.collection-widget .baadmay-para { justify-content: center; }
+@media (max-width: 480px) {
+  /* 2 column cards (~170px) mein badge ek hi line mein rahe */
+  .co-info .baadmay-gateway-wrapper.collection-widget .baadmay-para { flex-wrap: nowrap; gap: 3px; }
+  .co-info .baadmay-gateway-wrapper.collection-widget .baadmay-para .baadmay-price { gap: 2px; }
+  .co-info .baadmay-gateway-wrapper.collection-widget .baadmay-para .baadmay-price p { font-size: 11px !important; white-space: nowrap; }
+  .co-info .baadmay-gateway-wrapper.collection-widget .baadmay-para .logo-wrapper .baadmay-modal img { flex: 0 0 13px; max-width: 13px; }
+}
 .co-add {
   display: block;
   width: 100%;
@@ -1046,3 +1071,136 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
 }
 /* card par ab sirf Add to bag (ya Choose option): poori chaurai */
 .co-actions { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Header search bar (logo row aur nav ke beech) ---------- */
+.ts-wrap { height: 56px; } /* height kabhi nahi badalti: warna scroll par nav hilta hai */
+.top-search {
+  position: relative;
+  z-index: 20; /* dropdown kaali nav ke upar aaye */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 44px);
+  max-width: 640px;
+  min-height: 44px;
+  margin: 0 auto;
+  padding: 0 14px 0 16px;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: 0 6px 16px rgba(20, 24, 40, .08), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.top-search:focus-within { background: #fff; border-color: #0b0b0c; box-shadow: 0 10px 24px rgba(20, 24, 40, .14); }
+.top-search > svg, .ts-clear svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.top-search > svg { color: #0b0b0c; }
+.top-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #0b0b0c;
+  font: 500 14px Inter, sans-serif;
+  letter-spacing: .01em;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.top-search input[type="search"]::placeholder { color: #6b6b72; opacity: 1; }
+.top-search input[type="search"]::-webkit-search-cancel-button { display: none; }
+.ts-clear { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #0b0b0c; color: #fff; cursor: pointer; }
+.ts-clear[hidden] { display: none; }
+.ts-clear svg { width: 13px; height: 13px; stroke-width: 2; }
+.ts-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(62vh, 440px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .22);
+  text-align: left;
+}
+.ts-results[hidden] { display: none; }
+.ts-item { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 6px; border-radius: 14px; color: #0b0b0c; text-decoration: none; }
+.ts-item img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #f1f1f4; }
+.ts-text { display: grid; gap: 3px; min-width: 0; }
+.ts-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 400 20px/1.1 'Instrument Serif', serif; }
+.ts-price { font: 500 13px Inter, sans-serif; color: #2a2a2f; }
+.ts-price s { margin-right: 8px; color: #8c8c93; }
+.ts-item:hover, .ts-item:focus-visible { background: #f3f3f5; outline: 0; }
+.ts-all { display: block; margin-top: 4px; padding: 13px 10px; border-radius: 14px; background: #0b0b0c; color: #fff; text-align: center; text-decoration: none; font: 600 11px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.ts-all:hover, .ts-all:focus-visible { background: #2a2a2f; outline: 0; }
+.ts-none { margin: 0; padding: 14px 10px; color: #6b6b72; font: 500 13px Inter, sans-serif; text-align: center; }
+@media (max-width: 1099px) {
+  .top-search { width: calc(100% - 28px); }
+  .top-search input[type="search"] { font-size: 16px; } /* iPhone zoom na kare */
+}
+
+/* ---------- Mobile audit fixes (10 Dec): tap targets >= ~36px, text >= 9-10px ---------- */
+@media (max-width: 700px) {
+  .cd-label { font-size: 9px; }
+  .co-add { font-size: 10px; letter-spacing: .06em; }
+  .ft-col ul { gap: 0; }
+  .ft-col a { display: inline-block; padding: 8px 0 8px; background-position: 0 calc(100% - 6px); }
+  .co-more a { display: inline-block; padding-top: 14px; }
+  /* BaadMay badge: nazar mein wohi, magar ungli ka area bada (asli link 11px ooncha tha) */
+  .co-info .baadmay-gateway-wrapper .baadmay-modal { position: relative; }
+  .co-info .baadmay-gateway-wrapper .baadmay-modal::after { content: ""; position: absolute; inset: -12px -6px; }
+}
+
+/* ---------- Mobile: category tabs screen ke andar fit (side scroll nahi) ---------- */
+@media (max-width: 700px) {
+  .co-tabs-wrap { justify-content: center; overflow: visible; padding: 8px 0 14px; }
+  .co-tabs { flex: 1 1 auto; width: 100%; flex-wrap: wrap; justify-content: center; padding: 5px; border-radius: 28px; }
+  .co-tab { flex: 1 1 auto; padding: 11px 10px; font-size: 10px; letter-spacing: .08em; text-align: center; }
+}
+@media (max-width: 420px) { /* 5 tabs wali bar ek row mein rahe (381-420px par pehle 2 rows ban jati thi) */
+  .co-tab { padding: 11px 6px; font-size: 9.5px; letter-spacing: .04em; }
+}
+
+/* ---------- Announcement bar (asli site jaisa: kaali bar, safed text, neeche se upar fade) ---------- */
+.an { display: grid; grid-template-rows: 1fr; background: #0b0b0c; color: #fff; transition: grid-template-rows .35s ease; }
+.an[hidden] { display: none; }
+.an.is-closing { grid-template-rows: 0fr; }
+.an-inner { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; min-height: 0; max-width: 1260px; margin: 0 auto; padding: 0 6px; overflow: hidden; }
+.an-track { grid-column: 2; display: grid; align-items: center; min-height: 40px; text-align: center; } /* sab messages ek hi cell mein: bar ki height kabhi nahi badalti */
+.an-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 8px 4px;
+  font: 500 12px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: .02em;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease, visibility 0s .6s;
+}
+.an-slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease, transform .6s ease, visibility 0s; }
+.an-slide strong { font-weight: 600; }
+.an-code { margin: 0 1px; padding: 1px 8px; border: 1px dashed rgba(255, 255, 255, .6); border-radius: 6px; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-weight: 700; letter-spacing: .06em; cursor: pointer; transition: background .25s, color .25s; }
+.an-code:hover, .an-code.is-copied { background: #fff; color: #0b0b0c; }
+.an-code:focus-visible, .an-link:focus-visible, .an-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.an-link { color: #fff; text-decoration: none; white-space: nowrap; }
+.an-link strong { border-bottom: 1px solid currentColor; }
+.an-link svg { width: 12px; height: 9px; margin-left: 5px; transition: transform .2s; }
+.an-link:hover svg { transform: translateX(3px); }
+.an-close { grid-column: 3; justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; opacity: .85; cursor: pointer; transition: opacity .2s; }
+.an-close:hover { opacity: 1; }
+.an-close svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 700px) {
+  .an-inner { grid-template-columns: 32px minmax(0, 1fr) 32px; padding: 0 2px; }
+  .an-slide { padding: 6px 2px; font-size: 11px; letter-spacing: .01em; line-height: 1.45; }
+  .an-code { padding: 0 6px; font-size: 10.5px; letter-spacing: .04em; }
+  .an-close { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .an-slide { transform: none; } .an { transition: none; } }
