@@ -1,0 +1,28 @@
+{%- comment -%} Sections ke beech tircha chalta hua band. {%- endcomment -%}
+{%- capture items -%}
+  <span class="br-item"><b>{{ section.settings.text_a | escape }}</b></span><span class="br-star">&#10022;</span>
+  <span class="br-item"><em>{{ section.settings.text_b | escape }}</em></span><span class="br-star">&#10022;</span>
+  <span class="br-item"><b>{{ section.settings.text_c | escape }}</b></span><span class="br-star">&#10022;</span>
+{%- endcapture -%}
+
+<div class="br" aria-hidden="true">
+  <div class="br-band br-back"></div>
+  <div class="br-band">
+    <div class="br-track">
+      {%- comment -%} do barabar hisse: -50% par loop bina jhatke ke {%- endcomment -%}
+      <div class="br-half">{% for i in (1..4) %}{{ items }}{% endfor %}</div>
+      <div class="br-half">{% for i in (1..4) %}{{ items }}{% endfor %}</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "12.12 divider",
+  "settings": [
+    { "type": "text", "id": "text_a", "label": "Lafz 1", "default": "Fa'ra London" },
+    { "type": "text", "id": "text_b", "label": "Lafz 2 (italic)", "default": "12.12" },
+    { "type": "text", "id": "text_c", "label": "Lafz 3", "default": "Limited time" }
+  ]
+}
+{% endschema %}

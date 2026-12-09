@@ -1,0 +1,87 @@
+# FA'RA London 12.12 Landing Page: Summary
+
+Alag 12.12 sale landing page. Theme: **black & white**. Status (7 Dec 2026): **preview par hai, live nahi**.
+
+**Preview link:** https://faralondon.com/pages/locate-us?view=landing-1212&preview_theme_id=150977347760
+
+## Abhi kya bana hai
+
+### 1. Logo + Nav
+- Asli FA'RA logo (transparent), frosted glass header (phone, email, login, bag + ginti), glassy pearl background.
+- Kaali "liquid" nav bar: selected option ke neeche bar dip hoti hai aur gol bead latakta hai.
+- Desktop (1100px+): 10 options (Home, Shop, Clearance Sale, Bundle, Men's Perfume, Women's Perfume, 10 ML Perfumes, Premium Discovery Sets, Locate Us, Contact).
+- Mobile / tablet: Home, Bundle, Men, Women, **Menu** (Menu mein saare 10).
+
+### 2. Hero
+- Intro (~5.5 sec): "FA'RA 12.12" ubharta hai, lafz alag ho kar beech mein photo khulti hai, thora waqfa, phir naam neeche jata hai aur side photos **upar se utarti** hain.
+- Desktop: 7 photos ki patti (bayen Gorgeous, Floral Garden, Florascent; dayen Wild, Pour Homme, Nuit), beech mein "flat 20% off" sale poster, neeche "FA'RA 12.12" (FA'RA LONDON logo wale lettering mein).
+- Mobile: 3 photos | bari Oud Gold | 3 photos, neeche "FA'RA / 12.12" do lines mein.
+- Photos par click se product page khulta hai. Photos ke upar koi text nahi.
+
+### Bag window (side drawer)
+- Add to bag par photo bag mein girti hai, phir side window: items, quantity, Remove, Subtotal, Checkout, View cart. Gift card (Giftkarte) hissa PENDING (app ka integration chahiye).
+
+### Collection (sab se neeche)
+- Purana 5-tab section: For Him, For Her, Bundles, Discovery Sets, 10 ML.
+
+### Footer
+- Kaala glass footer: newsletter, Get in touch, About Us, Customer Services, Stay Connected, social, copyright. Links asli site ke.
+
+### Divider
+- Hero aur countdown ke beech tircha kaala chalta band (`sections/landing-1212-divider.liquid`).
+
+### Wild spotlight (countdown ke baad)
+- Wild ki bari photo, 50% sticker, notes, price (kata hua + naya), timer, Add to bag. Discount asli Shopify price se (abhi Wild 7,800, discount set nahi).
+
+### Best sellers
+- 3 tabs: Best for Him, Best for Her, 50 ML + Offer (asli sales data se). Hover par doosri photo, mobile par 2 column.
+- Har card par View + Add to bag. View = full-screen coverflow viewer (1 / N, X, tirchi side photos, arrows, swipe, Esc).
+
+### 3. Countdown
+- Kaala glass panel: "Sale ends in", Days / Hours / Minutes / Seconds, "Shop the sale" button.
+- Example waqt: 15 Dec 2026 raat 11:59 (editor se badalta hai).
+
+### Voice
+- Page khulne ke 4 sec baad ek baar voice (7.8s), bina button. Browser roke to pehle tap par. Dobara test: `?voice=again`.
+
+## Folder
+
+| Path | Kaam |
+|---|---|
+| `sections/landing-1212-nav.liquid` | Logo, nav options aur links |
+| `sections/landing-1212-hero.liquid` | Hero markup aur editor settings |
+| `assets/landing-1212.css` | Saara design (desktop + mobile) |
+| `assets/landing-1212-nav.js` | Liquid nav animation, mobile menu |
+| `assets/landing-1212-hero.js` | Hero intro animation |
+| `sections/landing-1212-countdown.liquid` + `assets/landing-1212-countdown.js` | Countdown timer |
+| `sections/landing-1212-footer.liquid` | Footer |
+| `sections/landing-1212-collection.liquid` + `snippets/landing-1212-card.liquid` + `assets/landing-1212-collection.js` | Best sellers tabs, cards, viewer |
+| `assets/l1212-*.webp` | Hero photos (FA'RA shoot) |
+| `layout/landing-1212.liquid` | Page ka dhancha (site header/footer ke baghair) |
+| `templates/page.landing-1212.json` | Page template, hero photos ki list |
+| `source/` | Original banner file (Shopify par nahi jati) |
+| `prototype/` | Pehla local namuna, ab use nahi hota |
+| `push-preview.ps1` | Preview theme update karne ki script |
+
+## Preview update karna
+
+Theme folder (`local_theme_fara`) se PowerShell mein:
+
+```powershell
+.\landing-1212\push-preview.ps1
+```
+
+## Baqi kaam
+- [ ] Aage ke sections (products, bundles, offers, footer)
+- [ ] 12.12 ka offer text / discount % aur "Shop Now" button
+- [ ] Asli phone par check (khaas kar voice: iPhone Safari, Instagram in-app browser)
+- [ ] Live karna (neeche dekhein)
+
+## Live kaise hoga (sirf approval ke baad)
+1. Is folder ki files live theme par `--nodelete` ke saath push.
+2. Shopify admin mein naya Page (jaise `/pages/12-12`) banana, template `landing-1212`.
+- [ ] 12.12: hero banner 'SAVE FLAT 20% OFF' likha hai; 100ML par 20% asal mein laga hai ya nahi, confirm karna.
+- [ ] 12.12: Wild par 50% asal mein lagana (price 3,900 + compare 7,800 ya Osama ka tareeqa); tab spotlight par badge dikhega.
+- [ ] 12.12 bag window: Giftkarte gift card voucher hissa (asli site jaisa) — Osama ke faisle ka intezar (md\/landing-1212\/MEMORY.md dekhein).
+- [ ] 12.12: BaadMay badge landing cards par (haan ka intezar). Giftkarte HOLD.
+- [ ] 12.12: iPhone par card tap asli device par test karwana (hover fix lag chuka preview par).

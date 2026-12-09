@@ -1,0 +1,39 @@
+{%- comment -%}
+  12.12 bag drawer: bag par click ya Add to bag ke baad side se khulne wali window.
+  Items /cart.js se aate hain; Checkout aur View cart asli pages par le jate hain.
+{%- endcomment -%}
+<div class="cdr" data-cdr hidden data-free="3950">
+  <div class="cdr-overlay" data-cdr-close></div>
+  <aside class="cdr-panel" role="dialog" aria-modal="true" aria-labelledby="cdr-title">
+    <header class="cdr-head">
+      <h2 id="cdr-title">Your bag <span data-cdr-count>(0)</span></h2>
+      <button class="cdr-x" type="button" data-cdr-close aria-label="Close bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="cdr-ship" data-cdr-ship hidden>
+      <p data-cdr-ship-text></p>
+      <span class="cdr-bar"><i data-cdr-bar></i></span>
+    </div>
+
+    <form id="cdr-form" class="cdr-form" action="{{ routes.cart_url }}" method="post" novalidate>
+    <ul class="cdr-items" data-cdr-items></ul>
+
+    <div class="cdr-empty" data-cdr-empty hidden>
+      <p>Your bag is empty.</p>
+      <a href="{{ routes.root_url }}" data-cdr-close>Keep shopping</a>
+    </div>
+
+    <footer class="cdr-foot" data-cdr-foot hidden>
+      <p class="cdr-row"><span>Subtotal</span><strong data-cdr-total>Rs.0</strong></p>
+      <p class="cdr-note">Shipping and taxes are calculated at checkout.</p>
+      <div class="cdr-btns">
+        <button class="cdr-checkout" type="submit" name="checkout">Checkout</button>
+        <a class="cdr-view" href="{{ routes.cart_url }}">View cart</a>
+      </div>
+    </footer>
+    </form>
+  </aside>
+</div>
+<script src="{{ 'landing-1212-cart.js' | asset_url }}" defer></script>

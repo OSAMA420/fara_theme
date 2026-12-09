@@ -168,3 +168,22 @@
   resize();
   if (document.fonts) document.fonts.ready.then(resize); // font load hone par widths badalti hain
 })();
+
+// Bag ke upar item ginti: Add to bag ke baad khud badalti hai
+(function () {
+  const badge = document.querySelector('[data-cart-count]');
+  const link = document.querySelector('.top-cart');
+  if (!badge) return;
+  document.addEventListener('l1212:cart-changed', () => {
+    fetch('/cart.js', { headers: { Accept: 'application/json' } })
+      .then((r) => r.json())
+      .then((cart) => {
+        badge.textContent = cart.item_count;
+        badge.hidden = !cart.item_count;
+        if (link.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          link.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'ease-out' });
+        }
+      })
+      .catch(() => {});
+  });
+})();

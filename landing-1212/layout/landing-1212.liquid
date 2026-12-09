@@ -11,5 +11,7 @@
 </head>
 <body class="l1212">
   {{ content_for_layout }}
+  {% render 'landing-1212-drawer' %}
+  <script src="{{ 'landing-1212-voice.js' | asset_url }}" data-voice="{{ 'landing-1212-voice.mp3' | asset_url }}" data-delay="4000" defer></script>
 </body>
 </html>

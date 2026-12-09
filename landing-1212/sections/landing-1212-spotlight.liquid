@@ -1,0 +1,85 @@
+{%- comment -%}
+  12.12 spotlight: ek product ko bada karke dikhata hai (deal). Price aur discount % Shopify ke asli
+  price/compare-at se aate hain, isliye jo discount store par lagega wahi yahan dikhega.
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
+{%- if product != blank -%}
+  {%- assign price = product.price -%}
+  {%- assign compare = product.compare_at_price -%}
+  {%- assign pct = 0 -%}
+  {%- assign diff = 0 -%}
+  {%- if compare > price -%}
+    {%- assign diff = compare | minus: price -%}
+    {%- assign pct = diff | times: 100.0 | divided_by: compare | round -%}
+  {%- endif -%}
+  {%- assign note_lines = section.settings.notes | newline_to_br | split: '<br />' -%}
+
+  <section class="sp" data-sp data-end="{{ section.settings.end_date | escape }}">
+    <div class="sp-card">
+      <div class="sp-media">
+        <span class="sp-mark" aria-hidden="true">{% if pct > 0 %}{{ pct }}%{% else %}12.12{% endif %}</span>
+        {%- if product.featured_image -%}
+          <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="1000" height="1000" loading="lazy">
+        {%- endif -%}
+        {%- if pct > 0 -%}
+          <div class="sp-badge" aria-label="{{ pct }} percent off"><strong>{{ pct }}%</strong><span>Off</span></div>
+        {%- endif -%}
+      </div>
+
+      <div class="sp-body">
+        <p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="sp-title">{{ product.title | split: ' | ' | first | escape }}</h2>
+        {%- if section.settings.scent != blank -%}<p class="sp-scent">{{ section.settings.scent | escape }}</p>{%- endif -%}
+
+        <ul class="sp-notes">
+          {%- for line in note_lines -%}
+            {%- assign parts = line | strip | split: ':' -%}
+            {%- if parts.size > 1 -%}
+              <li><b>{{ parts[0] | strip | escape }}</b><span>{{ parts[1] | strip | escape }}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        <div class="sp-price">
+          {%- if pct > 0 -%}<s>{{ compare | money_without_trailing_zeros }}</s>{%- endif -%}
+          <strong>{{ price | money_without_trailing_zeros }}</strong>
+          {%- if pct > 0 -%}<em>You save {{ diff | money_without_trailing_zeros }}</em>{%- endif -%}
+        </div>
+
+        {%- if section.settings.end_date != blank -%}
+          <div class="sp-timer" role="timer" aria-label="Time left on this offer">
+            <span class="sp-timer-label">{{ section.settings.timer_label | escape }}</span>
+            <span class="sp-t"><b data-u="d">00</b><i>d</i></span>
+            <span class="sp-t"><b data-u="h">00</b><i>h</i></span>
+            <span class="sp-t"><b data-u="m">00</b><i>m</i></span>
+            <span class="sp-t"><b data-u="s">00</b><i>s</i></span>
+          </div>
+        {%- endif -%}
+
+        <div class="sp-actions">
+          {%- if product.variants.size == 1 and product.available -%}
+            <button class="sp-add" type="button" data-variant="{{ product.selected_or_first_available_variant.id }}" data-name="{{ product.title | split: ' | ' | first | escape }}">Add to bag</button>
+          {%- endif -%}
+          <a class="sp-link" href="{{ product.url }}">{% if product.available %}View details{% else %}Sold out{% endif %}</a>
+        </div>
+        <p class="sp-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ 'landing-1212-spotlight.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "12.12 spotlight deal",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Chhoti line", "default": "Deal of the 12.12" },
+    { "type": "text", "id": "scent", "label": "Khushbu ka andaaz", "default": "Citrusy · Smoky · Warm & Woody" },
+    { "type": "textarea", "id": "notes", "label": "Notes (har line: Naam: cheezein)", "default": "Top: Calabrian Bergamot, Pepper\nHeart: Sichuan Pepper, Lavender, Pink Pepper\nBase: Ambroxan, Cedar, Labdanum" },
+    { "type": "text", "id": "timer_label", "label": "Timer ke saath likha", "default": "Offer ends in" },
+    { "type": "text", "id": "end_date", "label": "Offer khatam hone ka waqt", "info": "Format: 2026-12-15T23:59:59+05:00" }
+  ]
+}
+{% endschema %}

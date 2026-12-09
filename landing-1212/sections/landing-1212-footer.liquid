@@ -1,0 +1,95 @@
+{%- comment -%}
+  12.12 footer: options asli faralondon.com footer ke hain (links wahi), sirf design landing page ka.
+  Newsletter asli Shopify customer form hai (jaisa site ka footer karta hai).
+{%- endcomment -%}
+<footer class="ft">
+  <div class="ft-wrap">
+
+    <div class="ft-news">
+      <div class="ft-news-text">
+        <p class="ft-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="ft-big">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {%- form 'customer', id: 'l1212-newsletter', class: 'ft-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="ft-thanks" role="status">Thank you for subscribing.</p>
+        {%- else -%}
+          <label class="ft-sr" for="l1212-email">Email address</label>
+          <div class="ft-field">
+            <input id="l1212-email" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          {%- if form.errors -%}<p class="ft-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <p class="ft-note">{{ section.settings.note | escape }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <div class="ft-cols">
+      <div class="ft-col ft-brand">
+        <h3>Get in touch</h3>
+        <p class="ft-blurb">{{ section.settings.blurb | escape }}</p>
+        <address>
+          <span>{{ section.settings.address | escape }}</span>
+          <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | escape }}">{{ section.settings.phone | escape }}</a>
+          <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+        </address>
+        <div class="ft-social">
+          <a href="https://www.facebook.com/faralondonofficial/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.instagram.com/faralondonofficial/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h3>About Us</h3>
+        <ul>
+          <li><a href="/pages/about-us">Who We Are?</a></li>
+          <li><a href="/pages/fragrance-glossary">Perfumery Terms</a></li>
+          <li><a href="https://af.uppromote.com/faralondon/register" target="_blank" rel="noopener">Work with Us: Affiliate Program</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h3>Customer Services</h3>
+        <ul>
+          <li><a href="/pages/shipping">Shipping Info</a></li>
+          <li><a href="/pages/re-and-exchange">Return &amp; Exchange Policy</a></li>
+          <li><a href="/pages/avada-faqs">FAQ's</a></li>
+          <li><a href="/pages/locate-us">Store Locator</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h3>Stay Connected</h3>
+        <ul>
+          <li><a href="/account/login?return_url=%2Faccount">Login</a></li>
+          <li><a href="/account/register">Create Account</a></li>
+          <li><a href="/account/login?return_url=%2Faccount">Order History</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-mark" aria-hidden="true"><img src="{{ 'l1212-fara-london.svg' | asset_url }}" alt="" width="454" height="261" loading="lazy"></div>
+
+    <div class="ft-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} Fara London | Owned By BINAKIF</p>
+      <a class="ft-top" href="#">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "12.12 footer",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chhoti line", "default": "Newsletter" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Don't miss out on a sale again." },
+    { "type": "text", "id": "note", "label": "Form ke neeche", "default": "Sign up now for sale alerts & special offers." },
+    { "type": "textarea", "id": "blurb", "label": "Brand ka taaruf", "default": "FA’RA LONDON is a modern fragrance brand focused on high-quality perfumes, elegant design, and a distinctive, sophisticated style that blends luxury, comfort, and everyday wearability." },
+    { "type": "text", "id": "address", "label": "Address", "default": "The Old Dairy 12 Stephen Road, Headington. Oxford, United Kingdom, OX3 9AY." },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "(+92) 3193200311" },
+    { "type": "text", "id": "email", "label": "Email", "default": "support@faralondon.com" }
+  ]
+}
+{% endschema %}

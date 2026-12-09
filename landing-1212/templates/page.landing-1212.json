@@ -7,21 +7,12 @@
     "hero": {
       "type": "landing-1212-hero",
       "blocks": {
-        "gorgeous_wood": {
+        "gorgeous": {
           "type": "tile",
           "settings": {
             "name": "Gorgeous",
             "link": "shopify://products/gorgeous-perfume-for-women",
             "asset": "l1212-gorgeous-wood.webp",
-            "feature": false
-          }
-        },
-        "jour": {
-          "type": "tile",
-          "settings": {
-            "name": "Jour",
-            "link": "shopify://products/jour-perfume",
-            "asset": "l1212-jour.webp",
             "feature": false
           }
         },
@@ -34,21 +25,30 @@
             "feature": false
           }
         },
-        "oud": {
-          "type": "tile",
-          "settings": {
-            "name": "Oud Gold",
-            "link": "shopify://products/oud-gold-perfume-for-men",
-            "asset": "l1212-oud-gold.webp",
-            "feature": true
-          }
-        },
         "florascent": {
           "type": "tile",
           "settings": {
             "name": "Florascent",
             "link": "shopify://products/florascent-floral-perfumes-for-women",
             "asset": "l1212-florascent.webp",
+            "feature": false
+          }
+        },
+        "sale_banner": {
+          "type": "tile",
+          "settings": {
+            "name": "12.12 Sale",
+            "link": "shopify://collections/all-in-one-sale-collection",
+            "asset": "l1212-sale-poster.webp",
+            "feature": true
+          }
+        },
+        "wild": {
+          "type": "tile",
+          "settings": {
+            "name": "Wild",
+            "link": "shopify://products/wild-perfume-for-men",
+            "asset": "l1212-wild.webp",
             "feature": false
           }
         },
@@ -61,33 +61,181 @@
             "feature": false
           }
         },
-        "gorgeous_blue": {
+        "nuit": {
           "type": "tile",
           "settings": {
-            "name": "Gorgeous",
-            "link": "shopify://products/gorgeous-perfume-for-women",
-            "asset": "l1212-gorgeous-blue.webp",
+            "name": "Nuit",
+            "link": "shopify://products/nuit-perfume",
+            "asset": "l1212-nuit.webp",
             "feature": false
           }
         }
       },
       "block_order": [
-        "gorgeous_wood",
-        "jour",
+        "gorgeous",
         "floral",
-        "oud",
         "florascent",
+        "sale_banner",
+        "wild",
         "pour",
-        "gorgeous_blue"
+        "nuit"
       ],
       "settings": {
+        "show_logo": true,
         "word_a": "FA'RA",
         "word_b": "12.12"
+      }
+    },
+    "countdown": {
+      "type": "landing-1212-countdown",
+      "settings": {
+        "eyebrow": "Limited time",
+        "heading": "Sale ends in",
+        "end_date": "2026-12-15T23:59:59+05:00",
+        "ended_text": "The sale has ended",
+        "button_label": "Shop the sale",
+        "button_link": "shopify://collections/all-in-one-sale-collection"
+      }
+    },
+    "divider": {
+      "type": "landing-1212-divider",
+      "settings": {
+        "text_a": "Fa'ra London",
+        "text_b": "12.12",
+        "text_c": "Limited time"
+      }
+    },
+    "collection": {
+      "type": "landing-1212-collection",
+      "blocks": {
+        "him": {
+          "type": "tab",
+          "settings": {
+            "label": "For Him",
+            "collection": "men"
+          }
+        },
+        "her": {
+          "type": "tab",
+          "settings": {
+            "label": "For Her",
+            "collection": "perfumes-for-women"
+          }
+        },
+        "bundles": {
+          "type": "tab",
+          "settings": {
+            "label": "Bundles",
+            "collection": "bundle-offer"
+          }
+        },
+        "discovery": {
+          "type": "tab",
+          "settings": {
+            "label": "Discovery Sets",
+            "collection": "premium-discovery-set"
+          }
+        },
+        "ml10": {
+          "type": "tab",
+          "settings": {
+            "label": "10 ML",
+            "collection": "10ml-all-in-one-collection"
+          }
+        }
+      },
+      "block_order": [
+        "him",
+        "her",
+        "bundles",
+        "discovery",
+        "ml10"
+      ],
+      "settings": {
+        "eyebrow": "The collection",
+        "heading": "Shop the 12.12 edit",
+        "subheading": "Pick a category, hover a bottle, add it to your bag.",
+        "max_products": 8
+      }
+    },
+    "bestsellers": {
+      "type": "landing-1212-collection",
+      "blocks": {
+        "him": {
+          "type": "tab",
+          "settings": {
+            "label": "Best for Him",
+            "p1": "pour-homme-perfume-for-men",
+            "p2": "closure-perfume-for-men",
+            "p3": "legend-night-perfume-price",
+            "p4": "wild-perfume-for-men"
+          }
+        },
+        "her": {
+          "type": "tab",
+          "settings": {
+            "label": "Best for Her",
+            "p1": "true-love-perfume-for-women-1",
+            "p2": "red-berries-perfume-for-women",
+            "p3": "floral-garden-perfumes",
+            "p4": "oriental-blue-perfume-for-women"
+          }
+        },
+        "ml50": {
+          "type": "tab",
+          "settings": {
+            "label": "50 ML + Offer",
+            "p1": "imperial-vanilla",
+            "p2": "impulse",
+            "p3": "starwalker-50ml",
+            "p4": "bundle-offer-impulse-imperial-vanilla"
+          }
+        }
+      },
+      "block_order": [
+        "him",
+        "her",
+        "ml50"
+      ],
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Our best sellers",
+        "subheading": "The bottles customers order most.",
+        "max_products": 8
+      }
+    },
+    "spotlight": {
+      "type": "landing-1212-spotlight",
+      "settings": {
+        "product": "wild-perfume-for-men",
+        "eyebrow": "Deal of the 12.12",
+        "scent": "Citrusy · Smoky · Warm & Woody",
+        "notes": "Top: Calabrian Bergamot, Pepper\nHeart: Sichuan Pepper, Lavender, Pink Pepper\nBase: Ambroxan, Cedar, Labdanum",
+        "timer_label": "Offer ends in",
+        "end_date": "2026-12-15T23:59:59+05:00"
+      }
+    },
+    "footer": {
+      "type": "landing-1212-footer",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Don't miss out on a sale again.",
+        "note": "Sign up now for sale alerts & special offers.",
+        "blurb": "FA’RA LONDON is a modern fragrance brand focused on high-quality perfumes, elegant design, and a distinctive, sophisticated style that blends luxury, comfort, and everyday wearability.",
+        "address": "The Old Dairy 12 Stephen Road, Headington. Oxford, United Kingdom, OX3 9AY.",
+        "phone": "(+92) 3193200311",
+        "email": "support@faralondon.com"
       }
     }
   },
   "order": [
     "nav",
-    "hero"
+    "hero",
+    "divider",
+    "countdown",
+    "spotlight",
+    "bestsellers",
+    "collection",
+    "footer"
   ]
 }

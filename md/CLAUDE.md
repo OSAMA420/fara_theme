@@ -1,0 +1,34 @@
+# FA'RA London theme: Claude ke liye instructions
+
+## Documentation rule (Osama, 8 Dec 2026): hamesha follow karna
+Saari .md files `md/` folder mein rakhni hain (feature ki files `md/<feature>/` mein). Is project mein jo bhi kaam ho, ye 3 files **kaam ke saath saath** update hoti rahen (aakhir mein ikattha nahi):
+
+| File | Is mein kya |
+|---|---|
+| `CLAUDE.md` | Rules, kaam karne ka tareeqa, zaroori facts (yeh file) |
+| `MEMORY.md` | Tareekh wise log: kya kiya, kya faisla hua, kya seekha |
+| `SUMMARY.md` | Abhi ki surat-e-haal: kya live hai, kya preview par, kya pending |
+
+- Har task ke baad: `MEMORY.md` mein entry, aur status badla ho to `SUMMARY.md`.
+- Naya rule ya pasand batayi jaye to `CLAUDE.md`.
+- Kisi alag feature (jaise 12.12 landing) ki yahi 3 files `md/<feature>/` mein rakho aur update karo. Root `CLAUDE.md` sirf `md/CLAUDE.md` ko import karti hai; use hatana nahi.
+- In files mein passwords, tokens, customer data ya personal details **kabhi nahi** (repo GitHub par hai).
+
+## Baat karne ka tareeqa
+- Osama Roman Urdu / Hinglish mein likhta hai (kabhi voice-to-text se Devanagari script mein bhi aata hai). **Jawab hamesha Roman Urdu (English letters) mein**, Devanagari/Hindi script mein kabhi nahi. Seedha aur chhota.
+- Likhi ya badli hui code files chat mein bhejni hain.
+
+## Deploy / git rules
+- `git push` ya live theme deploy se pehle **hamesha poochna**. Sirf us waqt bina poochay jab Osama ne usi message mein kaha ho.
+- Live theme: `unsen-v1-9-3-1` #144548528304 (store `faralondon.myshopify.com`).
+- Live par sirf `--only <file> --allow-live`; plain `shopify theme push` kabhi nahi.
+- `config/settings_data.json` aur `templates/*.json` Theme Editor ki files hain: edit se pehle live se pull.
+- **ON HOLD:** `layout/theme.liquid` aur `snippets/cart-exit-offer.liquid` push/commit nahi karne. Isi wajah se `deploy.ps1` bhi nahi chalana jab tak Osama release na kare.
+- Commit mein sirf apne kaam ki files add karo (`git add <path>`), `git add -A` nahi (exports, Excel, photos untracked pade hain).
+- Free shipping threshold Rs 3,950: badalna nahi.
+- Passwords kabhi type nahi karna; login Osama khud karta hai.
+- Permanent delete se pehle confirm.
+
+## Aur docs
+- `md/FARA-HANDOVER.md`: theme setup, deploy script aur purane features (aakhri update Aug 2026).
+- `md/landing-1212/CLAUDE.md`: 12.12 landing page.

@@ -1,0 +1,32 @@
+{%- comment -%} Collection section ka ek product card. Use: {% render 'landing-1212-card', product: product %} {%- endcomment -%}
+{%- assign single = false -%}
+{%- if product.variants.size == 1 and product.available %}{% assign single = true %}{% endif -%}
+<article class="co-card">
+  <a class="co-img" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      <img class="co-img-a" data-full="{{ product.featured_image | image_url: width: 1100 }}" src="{{ product.featured_image | image_url: width: 640 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="640" height="640" loading="lazy">
+    {%- endif -%}
+    {%- if product.images[1] -%}
+      <img class="co-img-b" src="{{ product.images[1] | image_url: width: 640 }}" alt="" width="640" height="640" loading="lazy">
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="co-badge">Sold out</span>
+    {%- elsif product.title contains 'Bundle' -%}
+      <span class="co-badge co-badge--offer">Bundle offer</span>
+    {%- endif -%}
+  </a>
+  <div class="co-info">
+    <h3 class="co-name"><a href="{{ product.url }}">{{ product.title | split: ' | ' | first | truncate: 36 | escape }}</a></h3>
+    <p class="co-price">
+      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+      <span>{% if product.price_varies %}From {% endif %}{{ product.price | money_without_trailing_zeros }}</span>
+    </p>
+  </div>
+  <div class="co-actions">
+    {%- if single -%}
+      <button class="co-add" type="button" data-variant="{{ product.selected_or_first_available_variant.id }}">Add to bag</button>
+    {%- else -%}
+      <a class="co-add co-add--link" href="{{ product.url }}">{% if product.available %}Choose option{% else %}View page{% endif %}</a>
+    {%- endif -%}
+  </div>
+</article>

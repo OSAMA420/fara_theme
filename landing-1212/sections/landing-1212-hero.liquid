@@ -21,9 +21,21 @@
     {%- endfor -%}
   </div>
 
-  <h1 class="hx-word" aria-label="{{ section.settings.word_a | escape }} {{ section.settings.word_b | escape }}">
-    <span class="hx-a" aria-hidden="true"><i>{{ section.settings.word_a | escape }}</i></span>
+  <h1 class="hx-word{% if section.settings.show_logo %} has-logo{% endif %}" aria-label="{% if section.settings.show_logo %}{{ shop.name | escape }}{% else %}{{ section.settings.word_a | escape }}{% endif %} {{ section.settings.word_b | escape }}">
+    <span class="hx-a" aria-hidden="true"><i>
+      {%- if section.settings.show_logo -%}
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 1600 }}" alt="">
+        {%- else -%}
+          <img src="{{ 'l1212-fara-london.svg' | asset_url }}" alt="">
+        {%- endif -%}
+      {%- else -%}
+        {{ section.settings.word_a | escape }}
+      {%- endif -%}
+    </i></span>
+    {%- if section.settings.word_b != blank %}
     <span class="hx-b" aria-hidden="true"><i>{{ section.settings.word_b | escape }}</i></span>
+    {%- endif %}
   </h1>
 </div>
 
@@ -33,6 +45,8 @@
 {
   "name": "12.12 hero",
   "settings": [
+    { "type": "checkbox", "id": "show_logo", "label": "FA'RA logo wale lettering style mein", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "FA'RA lettering image (khali = logo wala FA'RA)" },
     { "type": "text", "id": "word_a", "label": "Bara naam (pehla lafz)", "default": "FA'RA" },
     { "type": "text", "id": "word_b", "label": "Bara naam (italic lafz)", "default": "12.12" }
   ],

@@ -1,0 +1,91 @@
+{%- comment -%}
+  12.12 collection: tabs (har tab ek Shopify collection), cards mein asli product, naam, photo, price.
+  Saare panels server par bante hain; JS sirf tab badalta hai aur "Add to bag" chalata hai.
+{%- endcomment -%}
+{%- assign max = section.settings.max_products | default: 8 -%}
+
+<section class="co" data-co>
+  <header class="co-head">
+    <p class="co-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h2 class="co-title">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.subheading != blank -%}<p class="co-sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+  </header>
+
+  <div class="co-tabs-wrap">
+    <div class="co-tabs" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+      <span class="co-pill" aria-hidden="true"></span>
+      {%- for block in section.blocks -%}
+        <button class="co-tab" role="tab" id="co-tab-{{ section.id }}-{{ forloop.index }}" aria-controls="co-panel-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-i="{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- assign col = block.settings.collection -%}
+    <div class="co-panel" role="tabpanel" id="co-panel-{{ section.id }}-{{ forloop.index }}" aria-labelledby="co-tab-{{ section.id }}-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+      {%- comment -%} Pehle chune hue products (p1..p8), na hon to collection {%- endcomment -%}
+      {%- assign picked = '' -%}
+      {%- for n in (1..8) -%}
+        {%- assign key = 'p' | append: n -%}
+        {%- assign item = block.settings[key] -%}
+        {%- if item != blank -%}{%- assign picked = picked | append: item.handle | append: ',' -%}{%- endif -%}
+      {%- endfor -%}
+      <div class="co-grid">
+        {%- if picked != blank -%}
+          {%- assign handles = picked | split: ',' -%}
+          {%- for handle in handles -%}
+            {%- assign product = all_products[handle] -%}
+            {%- if product.title != blank -%}{% render 'landing-1212-card', product: product %}{%- endif -%}
+          {%- endfor -%}
+        {%- elsif col != blank and col.products_count > 0 -%}
+          {%- for product in col.products limit: max -%}
+            {% render 'landing-1212-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          <p class="co-empty">Is tab mein abhi koi product nahi.</p>
+        {%- endif -%}
+      </div>
+      {%- if col != blank and picked == blank -%}
+        <p class="co-more"><a href="{{ col.url }}">View all {{ block.settings.label | escape }}<span aria-hidden="true"> &rarr;</span></a></p>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+
+  <div class="co-toast" role="status" aria-live="polite" hidden>
+    <span data-co-msg></span><a href="{{ routes.cart_url }}">View bag</a>
+  </div>
+</section>
+
+<script src="{{ 'landing-1212-collection.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "12.12 collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chhoti line", "default": "The collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our best sellers" },
+    { "type": "text", "id": "subheading", "label": "Sub heading", "default": "The bottles customers order most." },
+    { "type": "range", "id": "max_products", "label": "Har tab mein products", "min": 4, "max": 12, "step": 2, "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab ka naam", "default": "For Him" },
+        { "type": "header", "content": "Chune hue products" },
+        { "type": "product", "id": "p1", "label": "Product 1" },
+        { "type": "product", "id": "p2", "label": "Product 2" },
+        { "type": "product", "id": "p3", "label": "Product 3" },
+        { "type": "product", "id": "p4", "label": "Product 4" },
+        { "type": "product", "id": "p5", "label": "Product 5" },
+        { "type": "product", "id": "p6", "label": "Product 6" },
+        { "type": "product", "id": "p7", "label": "Product 7" },
+        { "type": "product", "id": "p8", "label": "Product 8" },
+        { "type": "collection", "id": "collection", "label": "Ya poori collection (products khali ho to)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "12.12 collection" }]
+}
+{% endschema %}

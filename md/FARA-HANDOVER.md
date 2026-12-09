@@ -233,5 +233,5 @@ app CSS check karo, theme nahi.
 Ye file paste kar do ya kaho:
 
 > "FA'RA London Shopify theme pe kaam kar raha hun. Folder
-> `Desktop/local_theme_fara` mein `FARA-HANDOVER.md` hai — usse padh lo,
+> `Desktop/local_theme_fara` mein `md/FARA-HANDOVER.md` hai — usse padh lo,
 > usme poora context hai."
