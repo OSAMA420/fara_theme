@@ -33,3 +33,4 @@
 - [x] Star Walker card sirf 100ML price: LIVE (10 Dec).
 - [x] Homepage 'Upto 50% Discount' section (Wild + bundles): LIVE (10 Dec).
 - [ ] Collection pages ke cards par 'Your Choice' bundles seedha cart mein add hote hain (perfume chune baghair) — theek karna?
+- [x] Product page Judge.me reviews ka naya UI: LIVE (10 Dec).

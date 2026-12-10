@@ -1,0 +1,129 @@
+{%- comment -%}
+  FA'RA: product page ke Judge.me reviews ka look (theme jaisa kaala/safed + gold stars).
+  Sirf dikhawat badalta hai; reviews, form, sort aur pagination Judge.me ke hi hain.
+  Hatana ho to sections/main-product.liquid se is ka render hata dein.
+{%- endcomment -%}
+<style>
+  #judgeme_product_reviews .jdgm-rev-widg { border: 0; padding: 20px 0; color: #222; }
+  #judgeme_product_reviews .jdgm-rev-widg__title { font-size: 28px; font-weight: 500; margin-bottom: 22px; }
+  #judgeme_product_reviews .jdgm-star { color: #B8860B !important; }
+
+  /* ---- summary card ---- */
+  #judgeme_product_reviews .jdgm-rev-widg__header { padding: 24px; border: 1px solid #e9e9e9; border-radius: 18px; background: #fafafa; }
+  #judgeme_product_reviews .jdgm-row-stars { gap: 8px 0; }
+  #judgeme_product_reviews .fr-score { display: block; font-size: 54px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+  #judgeme_product_reviews .jdgm-rev-widg__summary-stars .jdgm-star { font-size: 20px; }
+  #judgeme_product_reviews .jdgm-histogram__row { cursor: pointer; border-radius: 999px; padding: 2px 8px; transition: background .2s; }
+  #judgeme_product_reviews .jdgm-histogram .jdgm-histogram__bar { height: 8px; border-radius: 999px; background: #e9e9e9; overflow: hidden; }
+  #judgeme_product_reviews .jdgm-histogram .jdgm-histogram__bar-content { height: 100%; border-radius: 999px; background: #222; transform-origin: left; }
+  #judgeme_product_reviews .fr-play .jdgm-histogram__bar-content { animation: fr-grow .9s cubic-bezier(.2,.8,.2,1) both; }
+  #judgeme_product_reviews .jdgm-histogram__star .jdgm-star { font-size: 13px; }
+
+  /* ---- buttons ---- */
+  #judgeme_product_reviews .jdgm-write-rev-link,
+  #judgeme_product_reviews .jdgm-btn { border-radius: 999px !important; border: 1px solid #222 !important; font-weight: 500; transition: background .25s, color .25s, transform .25s; }
+  #judgeme_product_reviews .jdgm-write-rev-link,
+  #judgeme_product_reviews .jdgm-btn--solid { background: #222 !important; color: #fff !important; }
+  #judgeme_product_reviews .jdgm-btn--border { background: #fff !important; color: #222 !important; }
+
+  /* ---- trust medal chhota, sort dropdown ---- */
+  #judgeme_product_reviews .jdgm-medals-wrapper { zoom: .75; }
+  #judgeme_product_reviews .jdgm-medals-wrapper *,
+  #judgeme_product_reviews .jdgm-verified-link-wrapper a { color: #555 !important; }
+  #judgeme_product_reviews .jdgm-sort-dropdown { border: 1px solid #ddd; border-radius: 999px; padding: 7px 16px; color: #222 !important; }
+  #judgeme_product_reviews .jdgm-sort-dropdown-arrow { color: #222 !important; }
+
+  /* ---- review cards ---- */
+  #judgeme_product_reviews .jdgm-rev-widg__reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  #judgeme_product_reviews .jdgm-rev { margin: 0; padding: 20px; border: 1px solid #e9e9e9 !important; border-radius: 16px; background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  #judgeme_product_reviews .jdgm-rev.fr-in { animation: fr-up .6s cubic-bezier(.2,.8,.2,1) both; }
+  #judgeme_product_reviews .jdgm-rev__timestamp { color: #999; font-size: 12px; }
+  #judgeme_product_reviews .jdgm-rev__icon { width: 40px; height: 40px; border-radius: 50%; background: #222 !important; color: #fff !important; overflow: hidden; vertical-align: middle; }
+  #judgeme_product_reviews .jdgm-rev__icon[data-initial] > * { display: none !important; }
+  #judgeme_product_reviews .jdgm-rev__icon[data-initial]::before { content: attr(data-initial) !important; display: block; width: 100%; font: 600 16px/40px inherit; font-family: inherit; text-align: center; color: #fff; }
+  #judgeme_product_reviews .jdgm-rev__icon[data-initial]::after { display: none !important; }
+  #judgeme_product_reviews .jdgm-rev__author { color: #222 !important; font-weight: 600; }
+  #judgeme_product_reviews .jdgm-rev__buyer-badge { background: #fff !important; color: #1d7a46 !important; border: 1px solid #bfe3cd; border-radius: 999px; padding: 2px 9px; font-size: 11px; }
+  #judgeme_product_reviews .jdgm-rev__pin, #judgeme_product_reviews .jdgm-rev__pinned { color: #222 !important; }
+  #judgeme_product_reviews .jdgm-rev__title { color: #222; font-size: 15px; }
+  #judgeme_product_reviews .jdgm-rev__body p { color: #444; line-height: 1.6; }
+  #judgeme_product_reviews .jdgm-rev__reply { margin: 12px 0 0; padding: 12px 14px; border-left: 3px solid #222; border-radius: 0 12px 12px 0; background: #f6f6f6; font-size: 13px; }
+
+  /* ---- pagination ---- */
+  #judgeme_product_reviews .jdgm-paginate__page { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; margin: 0 3px; border-radius: 999px; color: #222 !important; }
+  #judgeme_product_reviews .jdgm-paginate__page.jdgm-curt { background: #222; color: #fff !important; }
+
+  /* ---- write review form ---- */
+  #judgeme_product_reviews .jdgm-form input[type=text],
+  #judgeme_product_reviews .jdgm-form input[type=email],
+  #judgeme_product_reviews .jdgm-form textarea { border: 1px solid #ddd; border-radius: 12px; padding: 12px 14px; }
+  #judgeme_product_reviews .jdgm-form input:focus,
+  #judgeme_product_reviews .jdgm-form textarea:focus { border-color: #222; outline: 0; box-shadow: 0 0 0 3px rgba(0,0,0,.08); }
+
+  @media (hover: hover) and (pointer: fine) {
+    #judgeme_product_reviews .jdgm-rev:hover { transform: translateY(-3px); border-color: #222 !important; box-shadow: 0 14px 30px rgba(0,0,0,.08); }
+    #judgeme_product_reviews .jdgm-histogram__row:hover { background: #eee; }
+    #judgeme_product_reviews .jdgm-write-rev-link:hover { transform: translateY(-2px); }
+    #judgeme_product_reviews .jdgm-btn--border:hover { background: #222 !important; color: #fff !important; }
+  }
+  @media (max-width: 767px) {
+    #judgeme_product_reviews .jdgm-rev-widg { padding-left: 12px; padding-right: 12px; }
+    #judgeme_product_reviews .jdgm-rev-widg__title { font-size: 22px; }
+    #judgeme_product_reviews .jdgm-rev-widg__header { padding: 18px 12px; }
+    #judgeme_product_reviews .fr-score { font-size: 44px; }
+    #judgeme_product_reviews .jdgm-rev-widg__reviews { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #judgeme_product_reviews .jdgm-rev { padding: 16px; }
+  }
+  @keyframes fr-up { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes fr-grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    #judgeme_product_reviews .jdgm-rev, #judgeme_product_reviews .jdgm-histogram__bar-content { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.getElementById('judgeme_product_reviews');
+    if (!root || !('IntersectionObserver' in window)) return;
+
+    var cards = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('fr-in'); cards.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+
+    var bars = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('fr-play'); bars.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+
+    /* Judge.me sort/filter/page badalne par naye cards laata hai, isliye har badlao par dobara */
+    function dress() {
+      var widget = root.querySelector('.jdgm-rev-widg');
+      var summary = root.querySelector('.jdgm-rev-widg__summary');
+      if (widget && summary && !summary.querySelector('.fr-score')) {
+        var avg = parseFloat(widget.getAttribute('data-average-rating'));
+        if (avg) {
+          var score = document.createElement('span');
+          score.className = 'fr-score';
+          score.textContent = avg.toFixed(1);
+          summary.insertBefore(score, summary.firstChild);
+        }
+      }
+      var histogram = root.querySelector('.jdgm-histogram:not([data-fr])');
+      if (histogram) { histogram.setAttribute('data-fr', ''); bars.observe(histogram); }
+
+      root.querySelectorAll('.jdgm-rev:not([data-fr])').forEach(function (rev) {
+        rev.setAttribute('data-fr', '');
+        var icon = rev.querySelector('.jdgm-rev__icon');
+        var name = rev.querySelector('.jdgm-rev__author');
+        var letter = name && name.textContent.trim().charAt(0);
+        if (icon && letter) icon.setAttribute('data-initial', letter.toUpperCase());
+        cards.observe(rev);
+      });
+    }
+    new MutationObserver(dress).observe(root, { childList: true, subtree: true });
+    dress();
+  });
+</script>
