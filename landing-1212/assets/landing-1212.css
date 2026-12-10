@@ -1204,3 +1204,28 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
   .an-close { width: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .an-slide { transform: none; } .an { transition: none; } }
+
+/* ---------- Wild spotlight card: mobile par chhota ---------- */
+@media (max-width: 720px) {
+  .sp { padding: 24px 22px 10px; }
+  .sp-card { border-radius: 22px; }
+  .sp-media { padding: 12px 12px 0; }
+  .sp-media img { max-width: 230px; }
+  .sp-mark { font-size: 130px; bottom: -30px; }
+  .sp-badge { width: 66px; height: 66px; top: 12px; right: 12px; }
+  .sp-badge strong { font-size: 24px; }
+  .sp-badge span { font-size: 9px; }
+  .sp-body { padding: 18px 18px 22px; }
+  .sp-title { font-size: 52px; }
+  .sp-scent { margin-top: 8px; font-size: 12.5px; }
+  .sp-notes { margin-top: 14px; gap: 6px; }
+  .sp-notes li { padding: 7px 11px; font-size: 12.5px; }
+  .sp-price { margin-top: 16px; }
+  .sp-price strong { font-size: 38px; }
+  .sp-price s { font-size: 16px; }
+  .sp-timer { margin-top: 12px; }
+  .sp-t { padding: 5px 9px; }
+  .sp-t b { font-size: 19px; }
+  .sp-actions { margin-top: 16px; }
+  .sp-add, .sp-link { padding: 13px 12px; }
+}

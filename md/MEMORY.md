@@ -27,3 +27,5 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 ## 9 Dec 2026
 - Roz ki packing list PDF (warehouse ke liye): Osama `Product_Export/` mein orders export daalta hai, hum `node packing-list/make-packing-list.js Product_Export --no-cancelled` se PDF banate hain (`orders_packing_list.pdf`). FARA, Elvawn, SF alag sections, cancelled orders PDF se hata diye jate hain. "Your Choice" bundle ke perfume naam export mein nahi aate, Shopify mein dekhne padte hain. Detail: auto-memory `orders-packing-pdf`.
 - 9 Dec: Rule: jawab Roman Urdu mein (Devanagari nahi). md/CLAUDE.md aur auto-memory dono mein likha.
+
+- 10 Dec: Men's collection card par STAR WALKER ki range (Rs.3,850 – 5,760) ki jagah sirf 100ML price (del 7,200, 5,760). snippets/product-price.liquid mein: product ka '100ML' variant ho to card usi ki price/compare dikhata hai (sab listings: collection, search, home). Local preview par test OK; 10 Dec ko Osama ke kehne par LIVE push ho gaya. Note: dev.ps1 abhi 'assets/custom.css generated asset' error se ruk jata hai; kaam chalane ke liye `shopify theme dev --store faralondon.myshopify.com --ignore assets/custom.css`.

@@ -34,6 +34,19 @@
            assign compare_at_price = variant.compare_at_price | default: price
        endif
    endif
+   # FA'RA: 100ML variant ho to card par sirf us ki price (50ML ke saath range nahi)
+   if product.title and product.has_only_default_variant == false
+      for v in product.variants
+         assign v_title = v.title | remove: ' ' | upcase
+         if v_title == '100ML'
+            assign price_varies     = false
+            assign variant          = v
+            assign price            = v.price
+            assign compare_at_price = v.compare_at_price | default: price
+            break
+         endif
+      endfor
+   endif
    assign variant_unit_price_measurement = variant.unit_price_measurement 
 
    assign on_sale = false 

@@ -30,3 +30,4 @@
 - Homepage redesign mockup: feedback ka intezar.
 - Mobile sticky Add to Cart aur BaadMay text.
 - Cart exit offer: ON HOLD.
+- [x] Star Walker card sirf 100ML price: LIVE (10 Dec).
