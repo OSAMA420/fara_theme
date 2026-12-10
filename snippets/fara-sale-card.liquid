@@ -1,0 +1,41 @@
+{%- comment -%}
+  fara-sale-spotlight section ka product card.
+  Accepts: product, is_hero (true = bara card)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price
+  assign was = variant.compare_at_price
+  assign off = 0
+  if was > price
+    assign off = was | minus: price | times: 100 | divided_by: was
+  endif
+  assign url = product.url
+-%}
+<div class="fss-card{% if is_hero %} fss-hero{% endif %}">
+  {%- if off > 0 -%}<span class="fss-off">-{{ off }}%</span>{%- endif -%}
+  <a class="fss-media" href="{{ url }}">
+    <img src="{{ product.featured_image | image_url: width: 800 }}" srcset="{{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 800 }} 800w" sizes="{% if is_hero %}(max-width: 989px) 92vw, 360px{% else %}(max-width: 599px) 45vw, 270px{% endif %}" alt="{{ product.title | escape }}" loading="lazy" width="800" height="800">
+  </a>
+  <a class="fss-name" href="{{ url }}">{{ product.title }}</a>
+  <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.badge }}</div>
+  <div class="fss-price">
+    {%- if was > price -%}<del>{{ was | money }}</del><ins>{{ price | money }}</ins>{%- else -%}{{ price | money }}{%- endif -%}
+  </div>
+  {%- comment -%} BaadMay: asli site jaisi shart, sirf Rs 20,000 tak {%- endcomment -%}
+  {%- if price <= 2000000 -%}
+    {% render 'baadmay-collection-widget', product: product, class: 'collection-widget' %}
+  {%- endif -%}
+  <div class="fss-btnwrap">
+    {%- if product.available == false -%}
+      <a class="fss-btn" href="{{ url }}">Sold out</a>
+    {%- elsif product.title contains 'Your Choice' -%}
+      {%- comment -%} perfumes product page par chunne zaroori hain, isliye seedha add nahi {%- endcomment -%}
+      <a class="fss-btn" href="{{ url }}">Choose perfumes</a>
+    {%- elsif product.has_only_default_variant -%}
+      <a class="fss-btn" href="{{ url }}" data-variant-id="{{ variant.id }}" data-action-atc rel="nofollow">Add to cart</a>
+    {%- else -%}
+      <a class="fss-btn" href="{{ url }}">Choose options</a>
+    {%- endif -%}
+  </div>
+</div>
