@@ -118,7 +118,13 @@
     refit();
     hero.classList.remove('is-loading');
     if (!reduce && hero.animate && scrollY < 80) intro();
-    addEventListener('resize', refit);
+    // mobile par scroll karte waqt address bar chhupne se bhi 'resize' aata hai: chaurai na badle to dobara size mat karo (jhatka lagta tha)
+    let lastWidth = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === lastWidth && matchMedia('(pointer: coarse)').matches) return;
+      lastWidth = innerWidth;
+      refit();
+    });
     document.addEventListener('l1212:chrome', refit); // announcement bar band hone par
   });
 })();

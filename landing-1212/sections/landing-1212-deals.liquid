@@ -1,0 +1,85 @@
+{%- comment -%}
+  12.12 deals ("Upto 50% Off"): bayen ek bara product (Wild), dayen bundle offers ki slide.
+  Price aur discount % Shopify ke asli price/compare-at se aate hain.
+{%- endcomment -%}
+{%- liquid
+  assign hero = section.settings.hero_product
+  assign bundles = section.settings.bundles
+-%}
+<section class="dl" data-dl data-end="{{ section.settings.end_date | escape }}">
+  <header class="dl-head">
+    {%- if section.settings.eyebrow != blank -%}<p class="dl-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h2 class="dl-title">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.subheading != blank -%}<p class="dl-sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+  </header>
+
+  <div class="dl-grid">
+    {%- if hero != blank -%}
+      {%- liquid
+        assign variant = hero.selected_or_first_available_variant
+        assign off = 0
+        if variant.compare_at_price > variant.price
+          assign off = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+        endif
+        assign hero_name = hero.title | split: ' | ' | first
+        assign baadmay_price = variant.price | divided_by: 100
+      -%}
+      <article class="dl-hero">
+        <a class="dl-media" href="{{ hero.url }}" aria-label="{{ hero_name | escape }}">
+          {%- if hero.featured_image -%}
+            <img src="{{ hero.featured_image | image_url: width: 900 }}" alt="{{ hero.featured_image.alt | default: hero.title | escape }}" width="900" height="900" loading="lazy">
+          {%- endif -%}
+          {%- if off > 0 -%}<span class="dl-off">-{{ off }}%</span>{%- endif -%}
+        </a>
+        <h3 class="dl-name"><a href="{{ hero.url }}">{{ hero_name | escape }}</a></h3>
+        <div class="jdgm-widget jdgm-preview-badge dl-stars" data-id="{{ hero.id }}" data-auto-install="false">{{ hero.metafields.judgeme.badge }}</div>
+        <p class="dl-price">
+          {%- if off > 0 -%}<s>{{ variant.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+          <strong>{{ variant.price | money_without_trailing_zeros }}</strong>
+        </p>
+        {%- if baadmay_price <= 20000 -%}
+          <div class="dl-baadmay">{% render 'landing-1212-baadmay-badge', product: hero %}</div>
+        {%- endif -%}
+        {%- if section.settings.end_date != blank -%}
+          <div class="dl-timer" role="timer" aria-label="Time left on this offer">
+            <span class="dl-t"><b data-u="d">00</b><i>days</i></span>
+            <span class="dl-t"><b data-u="h">00</b><i>hrs</i></span>
+            <span class="dl-t"><b data-u="m">00</b><i>min</i></span>
+            <span class="dl-t"><b data-u="s">00</b><i>sec</i></span>
+          </div>
+        {%- endif -%}
+        {%- if hero.variants.size == 1 and hero.available -%}
+          <button class="dl-add" type="button" data-variant="{{ variant.id }}" data-name="{{ hero_name | escape }}">Add to bag</button>
+        {%- else -%}
+          <a class="dl-add" href="{{ hero.url }}">{% if hero.available %}Choose option{% else %}Sold out{% endif %}</a>
+        {%- endif -%}
+      </article>
+    {%- endif -%}
+
+    <div class="dl-slider">
+      <button type="button" class="dl-arrow dl-prev" aria-label="Previous offers" disabled>&#8249;</button>
+      <div class="dl-track">
+        {%- for product in bundles -%}
+          {% render 'landing-1212-card', product: product, show_off: true %}
+        {%- endfor -%}
+      </div>
+      <button type="button" class="dl-arrow dl-next" aria-label="Next offers">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'landing-1212-deals.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "12.12 deals",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chhoti line", "default": "Deals of the 12.12" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Upto 50% Off" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Wild flat 50% off and bundle offers" },
+    { "type": "product", "id": "hero_product", "label": "Bara product (bayen)" },
+    { "type": "product_list", "id": "bundles", "label": "Slide wale products", "limit": 16 },
+    { "type": "text", "id": "end_date", "label": "Offer khatam hone ka waqt", "info": "Format: 2026-12-15T23:59:59+05:00" }
+  ]
+}
+{% endschema %}

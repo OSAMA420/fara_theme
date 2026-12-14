@@ -36,3 +36,16 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - 10 Dec: Homepage 'Upto 50% Discount' section Osama ke kehne par LIVE (sections/fara-sale-spotlight.liquid, snippets/fara-sale-card.liquid, templates/index.json; purana Flat 50% section disabled). Slider ke products Theme Editor se badle ja sakte hain. Local dev server band.
 - 10 Dec: Judge.me review widget (product page) ka naya look: snippets/fara-reviews-ui.liquid (CSS + chhota JS), sections/main-product.liquid mein '#judgeme_product_reviews' div se pehle render. Bara average score, kaali rounded bars, gold #B8860B stars, kaale pill buttons, 2-column review cards (mobile 1), naam ka pehla harf avatar, scroll animation. Local preview par test OK (star filter, write review form, mobile). LIVE NAHI, Osama ke OK ka intezar.
 - 10 Dec: Judge.me reviews ka naya UI Osama ke kehne par LIVE (snippets/fara-reviews-ui.liquid + sections/main-product.liquid). Local dev server band.
+- 10 Dec: Homepage hero banner mobile par upar/neeche se kat raha tha: slideshow 'custom_mb' (fixed 480px) tha jabke banner 750x1100 hai. custom_mb=false (ab photo ke ratio se unchai). Local test 375/430 OK; LIVE baqi (Osama ke OK ke baad).
+- 10 Dec: Hero banner wala kaam Osama ne SKIP karwaya (masla sirf unke apne phone par tha, baki mobiles par theek). Change wapas: custom_mb=true; live par kuch nahi gaya.
+
+## 11 Dec 2026
+- (9 Dec) Elvawn Dec discount ki price-only CSV banayi: `exports/elvawn_dec_discount_prices.csv`. Import hui ya nahi, confirm nahi.
+- Packing list PDF bani (FARA, 18 orders).
+
+## 12 Dec 2026
+- Packing list PDF bani (FARA 8, Elvawn 2 orders).
+
+## 14 Dec 2026
+- Packing list PDF bani (FARA 15, Elvawn 1 order).
+- 14 Dec: 12.12 landing ka deals section + speed/QA fixes git par push (live nahi). Summary files update.

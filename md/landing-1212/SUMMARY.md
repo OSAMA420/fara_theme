@@ -1,6 +1,8 @@
 # FA'RA London 12.12 Landing Page: Summary
 
-Alag 12.12 sale landing page. Theme: **black & white**. Status (7 Dec 2026): **preview par hai, live nahi**.
+Alag 12.12 sale landing page. Theme: **black & white**. Status (14 Dec 2026): **preview par hai, live nahi**.
+
+Page ki tarteeb: announcement bar, header + search + nav, hero, divider, countdown, **Upto 50% Off deals**, best sellers, collection, footer.
 
 **Preview link:** https://faralondon.com/pages/locate-us?view=landing-1212&preview_theme_id=150977347760
 
@@ -30,12 +32,16 @@ Alag 12.12 sale landing page. Theme: **black & white**. Status (7 Dec 2026): **p
 ### Divider
 - Hero aur countdown ke beech tircha kaala chalta band (`sections/landing-1212-divider.liquid`).
 
-### Wild spotlight (countdown ke baad)
-- Wild ki bari photo, 50% sticker, notes, price (kata hua + naya), timer, Add to bag. Discount asli Shopify price se (abhi Wild 7,800, discount set nahi).
+### Upto 50% Off deals (countdown ke baad)
+- Bayen Wild ka kaala bara card (-50%, stars, BaadMay, countdown, Add to bag), dayen 9 bundles slide. Purana "Wild spotlight" section hata diya.
+- "Your Choice" bundles par poori landing mein "Choose perfumes" (product page).
+
+### Announcement bar, search, stars, BaadMay
+- Sabse upar 3 messages wali bar; header mein search (suggestions); cards par Judge.me stars aur BaadMay badge.
 
 ### Best sellers
 - 3 tabs: Best for Him, Best for Her, 50 ML + Offer (asli sales data se). Hover par doosri photo, mobile par 2 column.
-- Har card par View + Add to bag. View = full-screen coverflow viewer (1 / N, X, tirchi side photos, arrows, swipe, Esc).
+- Card par sirf Add to bag / Choose option (View button hata diya).
 
 ### 3. Countdown
 - Kaala glass panel: "Sale ends in", Days / Hours / Minutes / Seconds, "Shop the sale" button.
@@ -72,10 +78,12 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 ```
 
 ## Baqi kaam
-- [ ] Aage ke sections (products, bundles, offers, footer)
-- [ ] 12.12 ka offer text / discount % aur "Shop Now" button
-- [ ] Asli phone par check (khaas kar voice: iPhone Safari, Instagram in-app browser)
-- [ ] Live karna (neeche dekhein)
+- [ ] Countdown / deals ki end date: 15 Dec 2026 raat ko khatam (nayi tareekh ya timer hatana).
+- [ ] Asli Android / iPhone par scroll, tap aur voice test.
+- [ ] Desktop sticky header choti screen par ~35% jagah leta hai (search ko icon banana?).
+- [ ] Sale poster "flat 20% off" ko store ke asli discount se milana.
+- [ ] Giftkarte bag window mein: ON HOLD.
+- [ ] Live karna (neeche dekhein), sirf Osama ki ijazat se.
 
 ## Live kaise hoga (sirf approval ke baad)
 1. Is folder ki files live theme par `--nodelete` ke saath push.
@@ -88,3 +96,5 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 - [x] 12.12: Header mein search bar (predictive suggestions) lag gayi (10 Dec, sirf local test; preview/live par abhi nahi gaya).
 - [x] 12.12: Announcement bar (asli site jaisa, sabse upar, 3 messages) lag gayi (10 Dec, sirf local test; preview par abhi nahi).
 - [ ] 12.12: iPhone par card tap asli device par test karwana (hover fix lag chuka preview par).
+- [ ] 12.12 deals section ka countdown 15 Dec raat ko khatam: nayi tareekh ya timer hatana? (hero 'Upto 50%' section preview par; git push baqi)
+- [ ] 12.12: asli Android/iPhone par scroll test; desktop sticky header choti screen par ~35% jagah leta hai (search ko icon banana?).

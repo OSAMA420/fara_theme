@@ -239,17 +239,6 @@
         "max_products": 8
       }
     },
-    "spotlight": {
-      "type": "landing-1212-spotlight",
-      "settings": {
-        "product": "wild-perfume-for-men",
-        "eyebrow": "Deal of the 12.12",
-        "scent": "Citrusy · Smoky · Warm & Woody",
-        "notes": "Top: Calabrian Bergamot, Pepper\nHeart: Sichuan Pepper, Lavender, Pink Pepper\nBase: Ambroxan, Cedar, Labdanum",
-        "timer_label": "Offer ends in",
-        "end_date": "2026-12-15T23:59:59+05:00"
-      }
-    },
     "footer": {
       "type": "landing-1212-footer",
       "settings": {
@@ -261,6 +250,27 @@
         "phone": "(+92) 3193200311",
         "email": "support@faralondon.com"
       }
+    },
+    "deals": {
+      "type": "landing-1212-deals",
+      "settings": {
+        "eyebrow": "Deals of the 12.12",
+        "heading": "Upto 50% Off",
+        "subheading": "Wild flat 50% off and bundle offers",
+        "hero_product": "wild-perfume-for-men",
+        "bundles": [
+          "bundle-of-four",
+          "bundle-of-3-your-choice",
+          "bundle-of-2-his-her-edition-your-choice",
+          "bundle-of-2-men-s-edition-your-choice",
+          "bundle-of-2-women-s-edition-your-choice",
+          "bundle-offer-closure-legend-night",
+          "bundle-offer-true-love-closure",
+          "bundle-offer-true-love-legend-night",
+          "bundle-offer-impulse-imperial-vanilla"
+        ],
+        "end_date": "2026-12-15T23:59:59+05:00"
+      }
     }
   },
   "order": [
@@ -269,7 +279,7 @@
     "hero",
     "divider",
     "countdown",
-    "spotlight",
+    "deals",
     "bestsellers",
     "collection",
     "footer"

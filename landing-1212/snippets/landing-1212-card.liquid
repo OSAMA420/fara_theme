@@ -1,6 +1,8 @@
 {%- comment -%} Collection section ka ek product card. Use: {% render 'landing-1212-card', product: product %} {%- endcomment -%}
 {%- assign single = false -%}
 {%- if product.variants.size == 1 and product.available %}{% assign single = true %}{% endif -%}
+{%- comment -%} "Your Choice" bundles mein perfumes product page par chunne zaroori hain {%- endcomment -%}
+{%- if product.title contains 'Your Choice' %}{% assign single = false %}{% assign choose = true %}{% else %}{% assign choose = false %}{% endif -%}
 <article class="co-card">
   <a class="co-img" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
     {%- if product.featured_image -%}
@@ -11,6 +13,8 @@
     {%- endif -%}
     {%- if product.available == false -%}
       <span class="co-badge">Sold out</span>
+    {%- elsif show_off and product.compare_at_price > product.price -%}
+      <span class="co-badge co-badge--off">-{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%</span>
     {%- elsif product.title contains 'Bundle' -%}
       <span class="co-badge co-badge--offer">Bundle offer</span>
     {%- endif -%}
@@ -26,14 +30,14 @@
     {%- comment -%} BaadMay badge: asli site ke collection cards jaisa (theme ka apna widget, sirf price <= Rs 20,000 par). Assets layout mein load hote hain. {%- endcomment -%}
     {%- assign baadmay_price = product.selected_or_first_available_variant.price | divided_by: 100 -%}
     {%- if baadmay_price <= 20000 -%}
-      {% render 'baadmay-collection-widget', product: product, class: 'collection-widget' %}
+      {% render 'landing-1212-baadmay-badge', product: product %}
     {%- endif -%}
   </div>
   <div class="co-actions">
     {%- if single -%}
       <button class="co-add" type="button" data-variant="{{ product.selected_or_first_available_variant.id }}">Add to bag</button>
     {%- else -%}
-      <a class="co-add co-add--link" href="{{ product.url }}">{% if product.available %}Choose option{% else %}View page{% endif %}</a>
+      <a class="co-add co-add--link" href="{{ product.url }}">{% if product.available == false %}View page{% elsif choose %}Choose perfumes{% else %}Choose option{% endif %}</a>
     {%- endif -%}
   </div>
 </article>

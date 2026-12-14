@@ -1,0 +1,23 @@
+{%- comment -%}
+  Card par halka BaadMay badge. Popup aur CSS layout mein SIRF EK DAFA aate hain (theme ka asli widget),
+  warna har card ke saath poora popup copy hota tha aur page bhaari ho jata tha.
+  Hisaab theme wale widget jaisa: price x 1.15 / 3.
+{%- endcomment -%}
+{%- assign bm = product.selected_or_first_available_variant.price | times: 1.15 | divided_by: 3 -%}
+<div class="baadmay-gateway-wrapper collection-widget">
+  <div class="baadmay-para">
+    <div class="logo-wrapper">
+      <a class="baadmay-modal" data-vbtype="inline" data-overlayclose="false" data-maxwidth="620px" href="#baadmay-content" aria-label="BaadMay">
+        <img src="{{ 'baadmay-short-logo.png' | asset_url }}" alt="" width="16" height="16" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="baadmay-price">
+      <p>Pay only</p>
+      <a class="baadmay-modal" data-vbtype="inline" data-overlayclose="false" data-maxwidth="620px" href="#baadmay-content">
+        <p class="baadmay-currency">Rs.</p>
+        <p class="baadmay-price-split"><span class="price-divide">{{ bm | money_without_currency | split: '.' | first }}</span></p>
+      </a>
+      <p>now</p>
+    </div>
+  </div>
+</div>
