@@ -78,7 +78,7 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 ```
 
 ## Baqi kaam
-- [ ] Countdown / deals ki end date: 15 Dec 2026 raat ko khatam (nayi tareekh ya timer hatana).
+- [ ] ZAROORI: countdown khatam ho chuka (15 Dec), page par "The sale has ended" dikh raha hai. Nayi tareekh chahiye.
 - [ ] Asli Android / iPhone par scroll, tap aur voice test.
 - [ ] Desktop sticky header choti screen par ~35% jagah leta hai (search ko icon banana?).
 - [ ] Sale poster "flat 20% off" ko store ke asli discount se milana.
@@ -98,3 +98,5 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 - [ ] 12.12: iPhone par card tap asli device par test karwana (hover fix lag chuka preview par).
 - [ ] 12.12 deals section ka countdown 15 Dec raat ko khatam: nayi tareekh ya timer hatana? (hero 'Upto 50%' section preview par; git push baqi)
 - [ ] 12.12: asli Android/iPhone par scroll test; desktop sticky header choti screen par ~35% jagah leta hai (search ko icon banana?).
+- [ ] 12.12 categories section: preview par, Osama ke OK ke baad git/live.
+- [ ] 12.12 best sellers carousel: preview par, OK ke baad git/live.

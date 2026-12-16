@@ -200,20 +200,25 @@
           "type": "tab",
           "settings": {
             "label": "Best for Him",
-            "p1": "pour-homme-perfume-for-men",
+            "p1": "the-blue-pefumes",
             "p2": "closure-perfume-for-men",
             "p3": "legend-night-perfume-price",
-            "p4": "wild-perfume-for-men"
+            "p4": "star-walker-fragrance-for-men",
+            "p5": "ocean-perfume-for-men",
+            "collection": "men"
           }
         },
         "her": {
           "type": "tab",
           "settings": {
             "label": "Best for Her",
-            "p1": "true-love-perfume-for-women-1",
-            "p2": "red-berries-perfume-for-women",
-            "p3": "floral-garden-perfumes",
-            "p4": "oriental-blue-perfume-for-women"
+            "p1": "floral-garden-perfumes",
+            "p2": "gorgeous-perfume-for-women",
+            "p3": "florascent-floral-perfumes-for-women",
+            "p4": "oriental-blue-perfume-for-women",
+            "p5": "esme-best-aquatic-perfume-for-women",
+            "p6": "true-love-perfume-for-women-1",
+            "collection": "perfumes-for-women"
           }
         },
         "ml50": {
@@ -223,7 +228,8 @@
             "p1": "imperial-vanilla",
             "p2": "impulse",
             "p3": "starwalker-50ml",
-            "p4": "bundle-offer-impulse-imperial-vanilla"
+            "p4": "bundle-offer-impulse-imperial-vanilla",
+            "collection": "all-in-one-sale-collection"
           }
         }
       },
@@ -236,7 +242,8 @@
         "eyebrow": "Most loved",
         "heading": "Our best sellers",
         "subheading": "The bottles customers order most.",
-        "max_products": 8
+        "max_products": 8,
+        "carousel": true
       }
     },
     "footer": {
@@ -271,12 +278,78 @@
         ],
         "end_date": "2026-12-15T23:59:59+05:00"
       }
+    },
+    "categories": {
+      "type": "landing-1212-categories",
+      "blocks": {
+        "cat1": {
+          "type": "category",
+          "settings": {
+            "collection": "men",
+            "image": "shopify://shop_images/Man.png",
+            "title": "Men’s"
+          }
+        },
+        "cat2": {
+          "type": "category",
+          "settings": {
+            "collection": "perfumes-for-women",
+            "image": "shopify://shop_images/Women.png",
+            "title": "Women’s"
+          }
+        },
+        "cat3": {
+          "type": "category",
+          "settings": {
+            "collection": "premium-discovery-set",
+            "image": "shopify://shop_images/Discovery_Set_circle_banner.webp",
+            "title": "Discovery Set"
+          }
+        },
+        "cat4": {
+          "type": "category",
+          "settings": {
+            "collection": "10ml-all-in-one-collection",
+            "image": "shopify://shop_images/10_ml_Website_320_x_324_1.jpg",
+            "title": "10ML"
+          }
+        },
+        "cat5": {
+          "type": "category",
+          "settings": {
+            "collection": "gift-sets",
+            "image": "shopify://shop_images/Gift-Set.png",
+            "title": "Gift Sets"
+          }
+        },
+        "cat6": {
+          "type": "category",
+          "settings": {
+            "collection": "testers-3ml",
+            "image": "shopify://shop_images/Vails.png",
+            "title": "Testers"
+          }
+        }
+      },
+      "block_order": [
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4",
+        "cat5",
+        "cat6"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Popular Collection"
+      }
     }
   },
   "order": [
     "announcement",
     "nav",
     "hero",
+    "categories",
     "divider",
     "countdown",
     "deals",

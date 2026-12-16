@@ -33,5 +33,10 @@ Saari .md files `md/` folder mein rakhni hain (feature ki files `md/<feature>/` 
 - `md/FARA-HANDOVER.md`: theme setup, deploy script aur purane features (aakhri update Aug 2026).
 - `md/landing-1212/CLAUDE.md`: 12.12 landing page.
 
+## Shopify Admin API (orders data)
+- `shopify store execute` / `shopify store bulk execute -s faralondon.myshopify.com` stored auth se chalta hai. Orders ke liye `read_orders` scope chahiye: `shopify store auth ... --scopes read_orders,read_products,read_inventory,write_products` (browser approval Osama karta hai; zaroorat ho to URL doosre profile mein paste).
+- Timeline notes = `order.events` mein `CommentEvent` (`rawMessage`, `attachments`). `author` field mat mangna: ACCESS_DENIED aata hai.
+- Order "Total" ke liye `currentTotalPriceSet` (order edit ke baad wala), `totalPriceSet` original hai.
+
 ## Local preview
 - Pehle local: `.\dev.ps1` (hot-reload http://127.0.0.1:9292, live store ko nahi chhoota). Theek lage to Osama se poochna, phir deploy.

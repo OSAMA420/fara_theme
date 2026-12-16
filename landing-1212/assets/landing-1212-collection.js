@@ -183,6 +183,62 @@
     setTimeout(() => { moved = false; }, 0);
   });
 
+  // ---------- Carousel (best sellers): arrows, swipe aur dots ----------
+  function carousel(track) {
+    const box = document.createElement('div');
+    box.className = 'co-car';
+    track.before(box);
+    box.append(track);
+    const button = (cls, label, text) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = text || '';
+      return b;
+    };
+    const prev = button('co-arrow co-arrow--prev', 'Previous products', '&#8249;');
+    const next = button('co-arrow co-arrow--next', 'Next products', '&#8250;');
+    const dots = document.createElement('div');
+    dots.className = 'co-dots';
+    box.append(prev, next);
+    box.after(dots);
+    const behavior = reduce ? 'auto' : 'smooth';
+    let stops = [];
+
+    const mark = () => {
+      let active = 0;
+      stops.forEach((s, i) => { if (Math.abs(track.scrollLeft - s) < Math.abs(track.scrollLeft - stops[active])) active = i; });
+      [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === active));
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    };
+    const build = () => {
+      const cards = track.querySelectorAll('.co-card');
+      const max = track.scrollWidth - track.clientWidth;
+      const scrolls = cards.length > 1 && max > 8;
+      prev.hidden = next.hidden = dots.hidden = !scrolls;
+      if (!scrolls) return;
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      const perView = Math.max(1, Math.floor((track.clientWidth + 16) / step));
+      const pages = Math.ceil(cards.length / perView);
+      stops = Array.from({ length: pages }, (_, i) => Math.min(i * perView * step, max));
+      dots.replaceChildren(...stops.map((left, i) => {
+        const d = button('', 'Page ' + (i + 1));
+        d.addEventListener('click', () => track.scrollTo({ left, behavior }));
+        return d;
+      }));
+      mark();
+    };
+    const move = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior });
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', mark, { passive: true });
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; build(); } });
+    return build;
+  }
+
   // ---------- Har section ke apne tabs ----------
   function init(root) {
     const tabs = [...root.querySelectorAll('.co-tab')];
@@ -191,6 +247,7 @@
     const wrap = root.querySelector('.co-tabs-wrap');
     let active = 0;
     let first = true;
+    const builds = panels.map((p) => { const t = p.querySelector('.co-grid.is-carousel'); return t ? carousel(t) : null; });
 
     function movePill() {
       const tab = tabs[active];
@@ -221,6 +278,7 @@
       panels.forEach((panel, n) => { panel.hidden = n !== i; });
       panels[i].querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }); // chhupe tab ki photos foran aayen
       movePill();
+      if (builds[i]) builds[i](); // chhupe panel ki lambai 0 hoti hai, isliye dikhne par naapo
       if (!first) dropIn(panels[i]);
       if (focus) tabs[i].focus();
       first = false;

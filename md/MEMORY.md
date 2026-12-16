@@ -49,3 +49,8 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 ## 14 Dec 2026
 - Packing list PDF bani (FARA 15, Elvawn 1 order).
 - 14 Dec: 12.12 landing ka deals section + speed/QA fixes git par push (live nahi). Summary files update.
+- 14 Dec: Online payment (IBFT) orders ki Excel: `exports/FARA_online_payment_orders_1Nov-10Dec-2026.xlsx` (Order ID, Total Amount; 9 orders). Tareeqa: `shopify store auth -s faralondon.myshopify.com --scopes read_orders,...` (Osama ne browser mein approve kiya) phir `shopify store bulk execute` se orders + `events` (CommentEvent rawMessage + attachments). 1 Nov - 10 Dec (PKT) mein 518 orders, sirf 9 par timeline comment, sab "payment has been received through the IBFT", sab screenshots check. 7 exact match. 11117925-26: original 10,000, order edit ke baad 6,000 (screenshot bhi 6,000), Excel mein 6,000. 11118197-26: "adv payment" 15,000 screenshot, order total 26,610 (baqi COD, PENDING), Excel mein 26,610.
+
+## 16 Dec 2026
+- Packing list PDF bani (FARA 10, Elvawn 2 orders; cancelled hata diye).
+- 16 Dec: 12.12 landing (gol categories + dots, best sellers carousel, mobile 3 rows) git par push; live nahi.

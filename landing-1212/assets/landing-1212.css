@@ -1186,3 +1186,78 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
 }
 /* touch screen par doosri photo dikhti hi nahi, to download bhi na ho */
 @media (hover: none) { .co-img-b { display: none; } }
+
+/* ---------- Categories (gol, asli site ke Popular Collection jaisi) ---------- */
+.cat { max-width: 1180px; margin: 0 auto; padding: 48px 24px 24px; }
+.cat-head { text-align: center; margin-bottom: 30px; }
+.cat-eyebrow { margin: 0 0 8px; font: 600 11px Inter, sans-serif; letter-spacing: .36em; text-transform: uppercase; color: #6d6d74; }
+.cat-title { margin: 0; font: italic 400 clamp(38px, 5.4vw, 64px)/1 'Instrument Serif', serif; }
+.cat-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.cat-link { display: flex; flex-direction: column; align-items: center; gap: 14px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.cat-circle { --rx: 0deg; --ry: 0deg; position: relative; display: block; width: 100%; max-width: 172px; aspect-ratio: 1; border-radius: 50%; padding: 6px; background: rgba(255, 255, 255, .85); box-shadow: 0 14px 30px rgba(20, 24, 40, .12), inset 0 1px 0 #fff; transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease, box-shadow .35s ease; }
+.cat-circle::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #0b0b0c; opacity: 0; transform: scale(.9); transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.cat-circle img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform .6s ease; }
+.cat-go { position: absolute; right: 2px; bottom: 6px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #0b0b0c; color: #fff; font-size: 16px; transform: scale(0); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.cat-name { font: italic 400 24px/1 'Instrument Serif', serif; text-align: center; background: linear-gradient(#0b0b0c, #0b0b0c) 50% 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .35s ease; }
+.cat-link:active .cat-circle { transform: scale(.96); }
+.cat-link:focus-visible .cat-circle::after { opacity: 1; transform: scale(1); }
+.cat-link:focus-visible { outline: 0; }
+
+/* scroll par ek ek karke ubharna (JS ho tab hi chhupa kar shuru) */
+.cat.is-armed .cat-item { opacity: 0; transform: translateY(26px) scale(.92); }
+.cat.is-armed.is-in .cat-item { opacity: 1; transform: none; transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 90ms); }
+
+@media (hover: hover) and (pointer: fine) {
+  .cat-link:hover .cat-circle { box-shadow: 0 24px 44px rgba(20, 24, 40, .22), inset 0 1px 0 #fff; }
+  .cat-link:hover .cat-circle::after { opacity: 1; transform: scale(1); }
+  .cat-link:hover .cat-circle img { transform: scale(1.1); }
+  .cat-link:hover .cat-go { transform: scale(1); }
+  .cat-link:hover .cat-name { background-size: 100% 1px; }
+}
+@media (max-width: 860px) {
+  .cat-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 12px; scrollbar-width: none; padding: 6px 12px 14px; margin: 0 -12px; }
+  .cat-row::-webkit-scrollbar { display: none; }
+  .cat-item { flex: 0 0 29%; max-width: 132px; scroll-snap-align: start; }
+}
+@media (max-width: 599px) {
+  .cat { padding: 30px 12px 8px; }
+  .cat-head { margin-bottom: 16px; }
+  .cat-name { font-size: 19px; }
+  .cat-link { gap: 10px; }
+  .cat-circle { padding: 4px; }
+  .cat-go { display: none; }
+}
+
+/* categories ke dots (sirf jab row swipe hoti ho; JS lagata hai) */
+.cat-dots { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
+.cat-dots[hidden] { display: none; }
+.cat-dots button { display: grid; place-items: center; min-width: 24px; height: 28px; padding: 0 4px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cat-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: rgba(11, 11, 12, .22); transition: width .3s, background .3s; }
+.cat-dots button[aria-current="true"]::before { width: 22px; background: #0b0b0c; }
+
+/* ---------- Best sellers carousel ---------- */
+.co-car { position: relative; }
+.co-grid.is-carousel { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 66px) / 4); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 4px 18px; margin: -10px -4px -18px; scroll-padding: 0 4px; }
+.co-grid.is-carousel::-webkit-scrollbar { display: none; }
+.co-grid.is-carousel .co-card { min-width: 0; scroll-snap-align: start; }
+.co-grid.is-carousel .co-actions { margin-top: auto; }
+.co-arrow { position: absolute; z-index: 3; top: 36%; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #0b0b0c; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(0, 0, 0, .28); transition: opacity .25s; }
+.co-arrow:disabled { opacity: 0; pointer-events: none; }
+.co-arrow[hidden], .co-dots[hidden] { display: none; }
+.co-arrow--prev { left: -16px; }
+.co-arrow--next { right: -16px; }
+.co-dots { display: flex; justify-content: center; gap: 2px; margin-top: 20px; }
+.co-dots button { display: grid; place-items: center; min-width: 24px; height: 28px; padding: 0 4px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.co-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: rgba(11, 11, 12, .22); transition: width .3s, background .3s; }
+.co-dots button[aria-current="true"]::before { width: 22px; background: #0b0b0c; }
+.co-more .co-shopall { display: inline-block; padding: 14px 36px; border: 0; border-radius: 999px; background: #0b0b0c; color: #fff; transition: transform .3s; }
+.co-dots + .co-more { margin-top: 16px; }
+@media (hover: hover) and (pointer: fine) { .co-more .co-shopall:hover { transform: translateY(-2px); } }
+@media (max-width: 1000px) { .co-grid.is-carousel { grid-auto-columns: calc((100% - 44px) / 3); } }
+@media (max-width: 700px) {
+  .co-grid.is-carousel { grid-auto-columns: calc((100% - 24px) / 2.15); gap: 12px; }
+  .co-arrow { display: none; }
+}
+
+/* neeche wala collection section: mobile par 3 rows (6 products); baqi "View all" se */
+@media (max-width: 700px) { .co-grid:not(.is-carousel) .co-card:nth-child(n+7) { display: none; } }
