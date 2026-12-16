@@ -126,7 +126,7 @@
       "settings": {
         "eyebrow": "Limited time",
         "heading": "Sale ends in",
-        "end_date": "2026-12-15T23:59:59+05:00",
+        "end_date": "2026-12-20T23:59:59+05:00",
         "ended_text": "The sale has ended",
         "button_label": "Shop the sale",
         "button_link": "shopify://collections/all-in-one-sale-collection"
@@ -277,7 +277,7 @@
           "bundle-offer-true-love-legend-night",
           "bundle-offer-impulse-imperial-vanilla"
         ],
-        "end_date": "2026-12-15T23:59:59+05:00"
+        "end_date": "2026-12-20T23:59:59+05:00"
       }
     },
     "categories": {

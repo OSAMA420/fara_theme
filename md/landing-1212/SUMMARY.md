@@ -78,7 +78,7 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 ```
 
 ## Baqi kaam
-- [ ] ZAROORI: countdown khatam ho chuka (15 Dec), page par "The sale has ended" dikh raha hai. Nayi tareekh chahiye.
+- [x] Countdown end date: 20 Dec 2026 11:59 PM.
 - [ ] Asli Android / iPhone par scroll, tap aur voice test.
 - [ ] Desktop sticky header choti screen par ~35% jagah leta hai (search ko icon banana?).
 - [ ] Sale poster "flat 20% off" ko store ke asli discount se milana.
