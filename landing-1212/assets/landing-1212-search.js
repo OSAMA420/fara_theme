@@ -108,3 +108,46 @@
   // NOTE: pehle scroll par search bar chhupti thi; us se header ki height badalti thi aur nav scroll par
   // upar-neeche hilta tha (layout shift). Ab header ki height hamesha ek jaisi rehti hai.
 })();
+
+// Neeche scroll: search bar top row ke icon mein chali jati hai aur nav upar charh jati hai; page ke upar wapas asli halat.
+// Header ki unchai KABHI nahi badalti (sirf transform/opacity), isliye page hilta nahi.
+(function () {
+  const header = document.querySelector('header.top');
+  const icon = header && header.querySelector('.ts-icon');
+  if (!icon) return;
+  const section = header.closest('.shopify-section') || header;
+  const input = header.querySelector('.top-search input[name="q"]');
+  let openedAt = null; // icon se khola ho to thora scroll hone tak khula rahe
+  let frame = 0;
+
+  // sticky hone se pehle section page mein jahan hai (announcement bar ke neeche)
+  const start = () => {
+    const prev = section.previousElementSibling;
+    return prev ? prev.offsetTop + prev.offsetHeight : 0;
+  };
+  function update() {
+    frame = 0;
+    const y = window.scrollY - start();
+    const compact = header.classList.contains('is-compact');
+    if (document.activeElement === input) return;
+    if (openedAt !== null) {
+      if (Math.abs(window.scrollY - openedAt) < 60 && y > 40) return;
+      openedAt = null;
+    }
+    if (!compact && y > 120) header.classList.add('is-compact');
+    else if (compact && y < 40) header.classList.remove('is-compact');
+  }
+  const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+  icon.addEventListener('click', () => {
+    openedAt = window.scrollY;
+    header.classList.remove('is-compact');
+    input.focus({ preventScroll: true }); // usi tap mein, warna iPhone keyboard nahi kholta
+  });
+  input.addEventListener('blur', () => { openedAt = window.scrollY; });
+  addEventListener('scroll', () => {
+    if (document.activeElement === input && openedAt !== null && Math.abs(window.scrollY - openedAt) > 160) input.blur();
+    queue();
+  }, { passive: true });
+  update();
+})();

@@ -276,7 +276,7 @@
         tab.tabIndex = on ? 0 : -1;
       });
       panels.forEach((panel, n) => { panel.hidden = n !== i; });
-      panels[i].querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }); // chhupe tab ki photos foran aayen
+      panels[i].querySelectorAll('.co-grid:not(.is-carousel) img[loading="lazy"]') /* carousel: aage wali photos swipe par hi aayen */.forEach((img) => { img.loading = 'eager'; }); // chhupe tab ki photos foran aayen
       movePill();
       if (builds[i]) builds[i](); // chhupe panel ki lambai 0 hoti hai, isliye dikhne par naapo
       if (!first) dropIn(panels[i]);

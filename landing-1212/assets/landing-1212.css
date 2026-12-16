@@ -1259,5 +1259,23 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
   .co-arrow { display: none; }
 }
 
-/* neeche wala collection section: mobile par 3 rows (6 products); baqi "View all" se */
-@media (max-width: 700px) { .co-grid:not(.is-carousel) .co-card:nth-child(n+7) { display: none; } }
+/* ---------- Scroll par search icon ban jati hai, nav upar (unchai nahi badalti) ---------- */
+.top { position: relative; z-index: 0; isolation: isolate; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #f5f6f9; box-shadow: 0 8px 24px rgba(20, 24, 40, .06); transition: bottom .35s cubic-bezier(.4, 0, .2, 1); }
+.ts-wrap { position: relative; z-index: 20; transition: opacity .25s ease, transform .35s ease, visibility 0s; }
+.lq { z-index: 1; transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+.ts-icon { display: none; border: 0; cursor: pointer; }
+.top.is-compact::before { bottom: 56px; }
+.top.is-compact .ts-wrap { opacity: 0; transform: translateY(-14px) scale(.96); visibility: hidden; transition: opacity .2s ease, transform .35s ease, visibility 0s .25s; }
+.top.is-compact .lq { transform: translateY(-56px); }
+.top.is-compact .ts-icon { display: inline-flex; align-items: center; animation: ts-pop .35s cubic-bezier(.2, .8, .2, 1) both; }
+/* khali hui 56px jagah ke neeche wale cards par click ho sake */
+.l1212 .shopify-section[id$="__nav"]:has(.top.is-compact) { pointer-events: none; }
+.top.is-compact .top-row, .top.is-compact .lq-track, .top.is-compact .lq-menu { pointer-events: auto; }
+@keyframes ts-pop { from { opacity: 0; transform: scale(.4); } }
+@media (max-width: 700px) {
+  .top.is-compact .top-left a[href^="mailto:"] { display: none; } /* chhoti screen: email ki jagah search */
+}
+@media (prefers-reduced-motion: reduce) {
+  .top::before, .ts-wrap, .lq, .top.is-compact .ts-icon { transition: none; animation: none; }
+}

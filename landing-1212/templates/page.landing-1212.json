@@ -189,8 +189,9 @@
       "settings": {
         "eyebrow": "The collection",
         "heading": "Shop the 12.12 edit",
-        "subheading": "Pick a category, hover a bottle, add it to your bag.",
-        "max_products": 8
+        "subheading": "Pick a category, swipe and add it to your bag.",
+        "max_products": 10,
+        "carousel": true
       }
     },
     "bestsellers": {
