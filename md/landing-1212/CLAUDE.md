@@ -11,3 +11,9 @@ Pehle `MEMORY.md` (Osama ki pasand + technical notes) aur `SUMMARY.md` (status) 
 - Hover effects sirf `@media (hover: hover) and (pointer: fine)` mein rakho (iPhone par pehla tap hover banta hai aur link nahi khulta). Naya :hover effect is block ke bahar mat likho.
 - Cards par View button nahi; sirf Add to bag / Choose option.
 - ON HOLD: Giftkarte (bag drawer). BaadMay badge cards par LAG GAYA (10 Dec, local test).
+
+## LIVE (16 Dec 2026 se): landing hi homepage hai
+- Live `templates/index.json` = `templates/page.landing-1212.json` ki copy (layout `landing-1212`). Landing mein template/settings badlo to index.json bhi update karo.
+- Ab preview ke baad bhi live par daalne se pehle Osama se poochna. Live push: `shopify theme push --path landing-1212 --theme 144548528304 --nodelete --allow-live --only <file>` (kabhi --nodelete/--only ke baghair nahi).
+- **Purana homepage wapas lana:** `backups/index.before-12.12.json` ko `templates/index.json` par copy karo aur sirf woh file live push karo (`--only templates/index.json`). Poori theme ka backup: "BACKUP live before 12.12 home 2026-12-16" (#151105437872).
+- Sale 20 Dec 2026 11:59 PM khatam: us ke baad purana homepage wapas lagana (Osama se confirm).

@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FA'RA London 12.12</title>
+  {%- comment -%} SEO: main theme jaisa title, description, favicon aur social share tags (homepage isi layout par hai) {%- endcomment -%}
+  <title>{{ page_title | escape }}{% unless page_title contains shop.name %} &ndash; {{ shop.name | escape }}{% endunless %}</title>
+  <meta name="description" content="{{ page_description | default: shop.description | default: shop.name | escape }}">
+  <meta name="theme-color" content="#0b0b0c">
+  {%- if settings.favicon != blank %}
+  <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  <link rel="apple-touch-icon" sizes="152x152" href="{{ settings.favicon | image_url: width: 152, height: 152 }}">
+  {%- endif %}
+  {%- render 'meta-tags', t_name: request.page_type %}
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

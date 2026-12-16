@@ -55,3 +55,4 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - Packing list PDF bani (FARA 10, Elvawn 2 orders; cancelled hata diye).
 - 16 Dec: 12.12 landing (gol categories + dots, best sellers carousel, mobile 3 rows) git par push; live nahi.
 - 16 Dec: 12.12 landing (collection carousel, scroll par search icon, footer 2025) git par push; live nahi.
+- 16 Dec: 12.12 landing LIVE homepage ban gaya (Osama ke kehne par). Backup: theme 'BACKUP live before 12.12 home 2026-12-16' + backups/index.before-12.12.json. Layout mein SEO title/description/favicon/og tags. Test: homepage, add to bag, mobile, collections page normal.

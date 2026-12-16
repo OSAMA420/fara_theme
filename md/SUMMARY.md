@@ -1,6 +1,7 @@
 # FA'RA London: Summary (aakhri update 14 Dec 2026)
 
 ## Live theme par
+- **16 Dec se homepage = 12.12 landing page** (wapas lane ka tareeqa: md/landing-1212/CLAUDE.md). Sale 20 Dec raat khatam.
 - Nav: 11.11 SALE option (blink ke saath) aur "CLEARANCE SALE" spelling fix push hui thi. 23 Nov ko desktop nav mein 11.11 nazar nahi aa raha tha (shayad Theme Editor se hataya gaya).
 - Collections: ek hi page par saare products (infinite scroll).
 - Pour Homme page: gift box upsell ki sahi price.
