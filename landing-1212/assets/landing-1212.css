@@ -1279,3 +1279,12 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
 @media (prefers-reduced-motion: reduce) {
   .top::before, .ts-wrap, .lq, .top.is-compact .ts-icon { transition: none; animation: none; }
 }
+
+/* ---------- Hero side photos: beech wale poster se chhoti, 4:5 (poori bottle), khuli jagah ke saath ---------- */
+@media (min-width: 701px) {
+  .hx:has(.has-logo) .hx-strip { align-items: center; padding: 0 12px; }
+  .hx:has(.has-logo) .hx-tile { box-sizing: border-box; padding: 0 8px; }
+  .hx:has(.has-logo) .hx-tile:not(.is-feature) { flex: 0 1 calc(min(var(--feat-h) * 0.6, 240px) + 16px); min-width: 0; }
+  .hx:has(.has-logo) .hx-tile:not(.is-feature) .hx-pic { height: auto; aspect-ratio: 4 / 5; }
+  .hx:has(.has-logo) .hx-pic { border-radius: 16px; }
+}

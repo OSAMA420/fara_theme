@@ -97,3 +97,5 @@ Naye session mein pehle yeh file aur `SUMMARY.md` parhein.
 - 16 Dec: Footer copyright ab '© 2025 Fara London | Owned By BINAKIF' (Osama ke kehne par fixed saal, pehle auto 2026). Preview par.
 - 16 Dec: Countdown + deals timer ki end date 20 Dec 2026 raat 11:59 (PKT). Preview par; git/live nahi.
 - 16 Dec: Hero intro tez kiya (TOTAL 5000->3600, photos ka drop 1500->1100ms, gap 220->160; poora ~5.4s -> ~3.9s). Preview par; git/live nahi.
+- 16 Dec: Hero side photos desktop par chapti patti (195x119, bottles kat rahi thin) se lambi 4:5 cards (1366x650 par 182x228), beech mein gap + gol kone; hero + naam ab bhi pehli screen mein. CSS only (min-width 701); mobile wahi. Preview par; git/live nahi.
+- 16 Dec: Osama: side photos beech wale se CHHOTI honi chahiye. Ab 4:5, oonchai ~75% of feature (1366: 149x186 vs 170x248; 1920: 236x295 vs 352x490), beech mein khuli jagah, vertically center. Preview par.
