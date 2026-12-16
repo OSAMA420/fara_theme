@@ -9,7 +9,7 @@
   const featurePic = feature.querySelector('.hx-pic');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const TOTAL = 5000; // ms, poora intro (bara = dheema)
+  const TOTAL = 3600; // ms, poora intro (bara = dheema)
   const SMALL = 0.3;  // shuru mein naam kitna chhota
   const EASE = 'cubic-bezier(.65, 0, .35, 1)';
 
@@ -71,7 +71,7 @@
       el.firstElementChild.animate([
         { transform: 'translateY(55%)', clipPath: 'inset(0 -20% 100% -20%)' },
         { transform: 'none', clipPath: 'inset(-25% -20% -25% -20%)' },
-      ], { duration: 1000, easing: 'cubic-bezier(.22, .8, .24, 1)', fill: 'backwards' });
+      ], { duration: 800, easing: 'cubic-bezier(.22, .8, .24, 1)', fill: 'backwards' });
     };
     words(a, -1);
     if (b) words(b, 1);
@@ -99,7 +99,7 @@
       tile.animate([
         { transform: `translateY(${-drop}px)` },
         { transform: 'none' },
-      ], { duration: 1500, delay: TOTAL * 0.7 + step * 220, easing: 'cubic-bezier(.22, .8, .24, 1)', fill: 'backwards' });
+      ], { duration: 1100, delay: TOTAL * 0.7 + step * 160, easing: 'cubic-bezier(.22, .8, .24, 1)', fill: 'backwards' });
     });
   }
 

@@ -96,3 +96,4 @@ Naye session mein pehle yeh file aur `SUMMARY.md` parhein.
 - 16 Dec: Header: neeche scroll par search bar top row ke ICON mein, nav 56px upar; page ke upar wapas asli. Header ki layout height kabhi nahi badalti (sirf transform/opacity + .top::before background), isliye purana jitter nahi (test: headerH aur docH har scroll par same). Icon tap => search wapas + focus. Mobile compact mein email icon ki jagah search. Code: landing-1212-search.js (aakhri IIFE), CSS aakhir, nav section mein .ts-icon. Preview par; git/live nahi.
 - 16 Dec: Footer copyright ab '© 2025 Fara London | Owned By BINAKIF' (Osama ke kehne par fixed saal, pehle auto 2026). Preview par.
 - 16 Dec: Countdown + deals timer ki end date 20 Dec 2026 raat 11:59 (PKT). Preview par; git/live nahi.
+- 16 Dec: Hero intro tez kiya (TOTAL 5000->3600, photos ka drop 1500->1100ms, gap 220->160; poora ~5.4s -> ~3.9s). Preview par; git/live nahi.
