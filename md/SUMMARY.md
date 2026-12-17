@@ -33,3 +33,5 @@
 - [x] Homepage 'Upto 50% Discount' section (Wild + bundles): LIVE (10 Dec).
 - [ ] Collection pages ke cards par 'Your Choice' bundles seedha cart mein add hote hain (perfume chune baghair) — theek karna?
 - [x] Product page Judge.me reviews ka naya UI: LIVE (10 Dec).
+- [ ] Main site naya look (landing jaisa): temp link par, OK ke baad live.
+- [x] UK + Karachi address (alag alag): LIVE (17 Dec).

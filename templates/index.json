@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "landing-1212",
   "sections": {
@@ -6,21 +15,28 @@
       "blocks": {
         "offer": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "✨ Special Offer! Use code [code] at checkout & enjoy Flat 10% OFF on your order! 🛒💨",
-            "code": "FARA-FAMILY"
+            "code": "FARA-FAMILY",
+            "link_label": "",
+            "link": ""
           }
         },
         "shipping": {
           "type": "message",
           "settings": {
-            "text": "Free Shipping! Order 3,950+ & enjoy free delivery"
+            "text": "Free Shipping! Order 3,950+ & enjoy free delivery",
+            "code": "",
+            "link_label": "",
+            "link": ""
           }
         },
         "stores": {
           "type": "message",
           "settings": {
             "text": "Available at 65+ stores nationwide | Find a Store –",
+            "code": "",
             "link_label": "Locate Us",
             "link": "shopify://pages/locate-us"
           }
@@ -37,7 +53,8 @@
       }
     },
     "nav": {
-      "type": "landing-1212-nav"
+      "type": "landing-1212-nav",
+      "settings": {}
     },
     "hero": {
       "type": "landing-1212-hero",
@@ -121,165 +138,6 @@
         "word_b": "12.12"
       }
     },
-    "countdown": {
-      "type": "landing-1212-countdown",
-      "settings": {
-        "eyebrow": "Limited time",
-        "heading": "Sale ends in",
-        "end_date": "2026-12-20T23:59:59+05:00",
-        "ended_text": "The sale has ended",
-        "button_label": "Shop the sale",
-        "button_link": "shopify://collections/all-in-one-sale-collection"
-      }
-    },
-    "divider": {
-      "type": "landing-1212-divider",
-      "settings": {
-        "text_a": "Fa'ra London",
-        "text_b": "12.12",
-        "text_c": "Limited time"
-      }
-    },
-    "collection": {
-      "type": "landing-1212-collection",
-      "blocks": {
-        "him": {
-          "type": "tab",
-          "settings": {
-            "label": "For Him",
-            "collection": "men"
-          }
-        },
-        "her": {
-          "type": "tab",
-          "settings": {
-            "label": "For Her",
-            "collection": "perfumes-for-women"
-          }
-        },
-        "bundles": {
-          "type": "tab",
-          "settings": {
-            "label": "Bundles",
-            "collection": "bundle-offer"
-          }
-        },
-        "discovery": {
-          "type": "tab",
-          "settings": {
-            "label": "Discovery Sets",
-            "collection": "premium-discovery-set"
-          }
-        },
-        "ml10": {
-          "type": "tab",
-          "settings": {
-            "label": "10 ML",
-            "collection": "10ml-all-in-one-collection"
-          }
-        }
-      },
-      "block_order": [
-        "him",
-        "her",
-        "bundles",
-        "discovery",
-        "ml10"
-      ],
-      "settings": {
-        "eyebrow": "The collection",
-        "heading": "Shop the 12.12 edit",
-        "subheading": "Pick a category, swipe and add it to your bag.",
-        "max_products": 10,
-        "carousel": true
-      }
-    },
-    "bestsellers": {
-      "type": "landing-1212-collection",
-      "blocks": {
-        "him": {
-          "type": "tab",
-          "settings": {
-            "label": "Best for Him",
-            "p1": "the-blue-pefumes",
-            "p2": "closure-perfume-for-men",
-            "p3": "legend-night-perfume-price",
-            "p4": "star-walker-fragrance-for-men",
-            "p5": "ocean-perfume-for-men",
-            "collection": "men"
-          }
-        },
-        "her": {
-          "type": "tab",
-          "settings": {
-            "label": "Best for Her",
-            "p1": "floral-garden-perfumes",
-            "p2": "gorgeous-perfume-for-women",
-            "p3": "florascent-floral-perfumes-for-women",
-            "p4": "oriental-blue-perfume-for-women",
-            "p5": "esme-best-aquatic-perfume-for-women",
-            "p6": "true-love-perfume-for-women-1",
-            "collection": "perfumes-for-women"
-          }
-        },
-        "ml50": {
-          "type": "tab",
-          "settings": {
-            "label": "50 ML + Offer",
-            "p1": "imperial-vanilla",
-            "p2": "impulse",
-            "p3": "starwalker-50ml",
-            "p4": "bundle-offer-impulse-imperial-vanilla",
-            "collection": "all-in-one-sale-collection"
-          }
-        }
-      },
-      "block_order": [
-        "him",
-        "her",
-        "ml50"
-      ],
-      "settings": {
-        "eyebrow": "Most loved",
-        "heading": "Our best sellers",
-        "subheading": "The bottles customers order most.",
-        "max_products": 8,
-        "carousel": true
-      }
-    },
-    "footer": {
-      "type": "landing-1212-footer",
-      "settings": {
-        "eyebrow": "Newsletter",
-        "heading": "Don't miss out on a sale again.",
-        "note": "Sign up now for sale alerts & special offers.",
-        "blurb": "FA’RA LONDON is a modern fragrance brand focused on high-quality perfumes, elegant design, and a distinctive, sophisticated style that blends luxury, comfort, and everyday wearability.",
-        "address": "The Old Dairy 12 Stephen Road, Headington. Oxford, United Kingdom, OX3 9AY.",
-        "phone": "(+92) 3193200311",
-        "email": "support@faralondon.com"
-      }
-    },
-    "deals": {
-      "type": "landing-1212-deals",
-      "settings": {
-        "eyebrow": "Deals of the 12.12",
-        "heading": "Upto 50% Off",
-        "subheading": "Wild flat 50% off and bundle offers",
-        "hero_product": "wild-perfume-for-men",
-        "bundles": [
-          "bundle-of-four",
-          "bundle-of-3-your-choice",
-          "bundle-of-2-his-her-edition-your-choice",
-          "bundle-of-2-men-s-edition-your-choice",
-          "bundle-of-2-women-s-edition-your-choice",
-          "bundle-offer-closure-legend-night",
-          "bundle-offer-true-love-closure",
-          "bundle-offer-true-love-legend-night",
-          "bundle-offer-impulse-imperial-vanilla"
-        ],
-        "end_date": "2026-12-20T23:59:59+05:00"
-      }
-    },
     "categories": {
       "type": "landing-1212-categories",
       "blocks": {
@@ -343,6 +201,215 @@
       "settings": {
         "eyebrow": "Shop by category",
         "heading": "Popular Collection"
+      }
+    },
+    "divider": {
+      "type": "landing-1212-divider",
+      "settings": {
+        "text_a": "Fa'ra London",
+        "text_b": "12.12",
+        "text_c": "Limited time"
+      }
+    },
+    "countdown": {
+      "type": "landing-1212-countdown",
+      "settings": {
+        "eyebrow": "Limited time",
+        "heading": "Sale ends in",
+        "end_date": "2026-12-20T23:59:59+05:00",
+        "ended_text": "The sale has ended",
+        "button_label": "Shop the sale",
+        "button_link": "shopify://collections/all-in-one-sale-collection"
+      }
+    },
+    "deals": {
+      "type": "landing-1212-deals",
+      "settings": {
+        "eyebrow": "Deals of the 12.12",
+        "heading": "Upto 50% Off",
+        "subheading": "Wild flat 50% off and bundle offers",
+        "hero_product": "wild-perfume-for-men",
+        "bundles": [
+          "bundle-of-four",
+          "bundle-of-3-your-choice",
+          "bundle-of-2-his-her-edition-your-choice",
+          "bundle-of-2-men-s-edition-your-choice",
+          "bundle-of-2-women-s-edition-your-choice",
+          "bundle-offer-closure-legend-night",
+          "bundle-offer-true-love-closure",
+          "bundle-offer-true-love-legend-night",
+          "bundle-offer-impulse-imperial-vanilla"
+        ],
+        "end_date": "2026-12-20T23:59:59+05:00"
+      }
+    },
+    "bestsellers": {
+      "type": "landing-1212-collection",
+      "blocks": {
+        "him": {
+          "type": "tab",
+          "settings": {
+            "label": "Best for Him",
+            "p1": "the-blue-pefumes",
+            "p2": "closure-perfume-for-men",
+            "p3": "legend-night-perfume-price",
+            "p4": "star-walker-fragrance-for-men",
+            "p5": "ocean-perfume-for-men",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "men"
+          }
+        },
+        "her": {
+          "type": "tab",
+          "settings": {
+            "label": "Best for Her",
+            "p1": "floral-garden-perfumes",
+            "p2": "gorgeous-perfume-for-women",
+            "p3": "florascent-floral-perfumes-for-women",
+            "p4": "oriental-blue-perfume-for-women",
+            "p5": "esme-best-aquatic-perfume-for-women",
+            "p6": "true-love-perfume-for-women-1",
+            "p7": "",
+            "p8": "",
+            "collection": "perfumes-for-women"
+          }
+        },
+        "ml50": {
+          "type": "tab",
+          "settings": {
+            "label": "50 ML + Offer",
+            "p1": "imperial-vanilla",
+            "p2": "impulse",
+            "p3": "starwalker-50ml",
+            "p4": "bundle-offer-impulse-imperial-vanilla",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "all-in-one-sale-collection"
+          }
+        }
+      },
+      "block_order": [
+        "him",
+        "her",
+        "ml50"
+      ],
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Our best sellers",
+        "subheading": "The bottles customers order most.",
+        "max_products": 8,
+        "carousel": true
+      }
+    },
+    "collection": {
+      "type": "landing-1212-collection",
+      "blocks": {
+        "him": {
+          "type": "tab",
+          "settings": {
+            "label": "For Him",
+            "p1": "",
+            "p2": "",
+            "p3": "",
+            "p4": "",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "men"
+          }
+        },
+        "her": {
+          "type": "tab",
+          "settings": {
+            "label": "For Her",
+            "p1": "",
+            "p2": "",
+            "p3": "",
+            "p4": "",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "perfumes-for-women"
+          }
+        },
+        "bundles": {
+          "type": "tab",
+          "settings": {
+            "label": "Bundles",
+            "p1": "",
+            "p2": "",
+            "p3": "",
+            "p4": "",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "bundle-offer"
+          }
+        },
+        "discovery": {
+          "type": "tab",
+          "settings": {
+            "label": "Discovery Sets",
+            "p1": "",
+            "p2": "",
+            "p3": "",
+            "p4": "",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "premium-discovery-set"
+          }
+        },
+        "ml10": {
+          "type": "tab",
+          "settings": {
+            "label": "10 ML",
+            "p1": "",
+            "p2": "",
+            "p3": "",
+            "p4": "",
+            "p5": "",
+            "p6": "",
+            "p7": "",
+            "p8": "",
+            "collection": "10ml-all-in-one-collection"
+          }
+        }
+      },
+      "block_order": [
+        "him",
+        "her",
+        "bundles",
+        "discovery",
+        "ml10"
+      ],
+      "settings": {
+        "eyebrow": "The collection",
+        "heading": "Shop the 12.12 edit",
+        "subheading": "Pick a category, swipe and add it to your bag.",
+        "max_products": 10,
+        "carousel": true
+      }
+    },
+    "footer": {
+      "type": "landing-1212-footer",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Don't miss out on a sale again.",
+        "note": "Sign up now for sale alerts & special offers.",
+        "blurb": "FA’RA LONDON is a modern fragrance brand focused on high-quality perfumes, elegant design, and a distinctive, sophisticated style that blends luxury, comfort, and everyday wearability.",
+        "address": "THE OLD DAIRY 12 STEPHEN ROAD, HEADINGTON. OXFORD, UNITED KINGDOM, OX3 9AY.",
+        "address_pk": "3RD FLOOR, MEHRAN HOUSE PLOT 756-C, BLOCK-2 CENTRAL COMMERCIAL AREA, Karachi East",
+        "phone": "(+92) 3193200311",
+        "email": "support@faralondon.com"
       }
     }
   },

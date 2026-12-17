@@ -56,3 +56,9 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - 16 Dec: 12.12 landing (gol categories + dots, best sellers carousel, mobile 3 rows) git par push; live nahi.
 - 16 Dec: 12.12 landing (collection carousel, scroll par search icon, footer 2025) git par push; live nahi.
 - 16 Dec: 12.12 landing LIVE homepage ban gaya (Osama ke kehne par). Backup: theme 'BACKUP live before 12.12 home 2026-12-16' + backups/index.before-12.12.json. Layout mein SEO title/description/favicon/og tags. Test: homepage, add to bag, mobile, collections page normal.
+- 16 Dec: Main site par landing wala look (Inter + Instrument Serif headings, safed-gray glass background, gol cards/buttons): assets/fara-landing-look.css, snippets/render_bottom.liquid se load. Sirf temp link (dev theme) par; LIVE/git NAHI, Osama ke OK ka intezar.
+- 17 Dec: Karachi office address (UK wale ke neeche, hubahu) add: main footer (config/settings_data.json), contact page (templates/page.contact-us.json), 12.12 footer (naya setting address_pk). Temp link par OK; LIVE baqi (Osama ke OK ke baad). Policy pages ka address Shopify Admin se hai, theme se nahi.
+- 17 Dec: Dono address alag kiye aur 'UK Address' / 'Pakistan Address' naam diye (teeno jagah). Temp link par; live baqi.
+- 17 Dec: Main footer mein ek bara icon dono address ke beech ajeeb lag raha tha; ab har address ki apni row + chhota icon, phone/email text ke seedh mein. Temp link par; live baqi.
+- 17 Dec: UK address bhi capital letters mein (teeno jagah). Temp link par; live baqi.
+- 17 Dec: Address wala kaam LIVE (main footer, contact page, 12.12 footer) aur git par.

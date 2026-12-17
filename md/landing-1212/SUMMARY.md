@@ -102,3 +102,4 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 - [ ] 12.12 categories section: preview par, Osama ke OK ke baad git/live.
 - [ ] 12.12 best sellers carousel: preview par, OK ke baad git/live.
 - [ ] 16 Dec: collection carousel (10 products), header compact-on-scroll aur footer 2025: preview aur git par, live nahi.
+- [ ] Gift card link: ON HOLD (approval baqi). Tayyar code: backups/giftcard-link-on-hold.patch.
