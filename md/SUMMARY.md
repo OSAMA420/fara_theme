@@ -1,7 +1,7 @@
 # FA'RA London: Summary (aakhri update 14 Dec 2026)
 
 ## Live theme par
-- **16 Dec se homepage = 12.12 landing page** (wapas lane ka tareeqa: md/landing-1212/CLAUDE.md). Sale 20 Dec raat khatam.
+- Homepage: PURANA main page (19 Dec ko 12.12 landing hata kar wapas lagaya; landing 16-19 Dec homepage thi). Landing files live theme mein mojood par unused. Sale (Upto 50% Discount section + nav ka 12.12 SALE link) Osama raat ko khud khatam karega.
 - Nav: 11.11 SALE option (blink ke saath) aur "CLEARANCE SALE" spelling fix push hui thi. 23 Nov ko desktop nav mein 11.11 nazar nahi aa raha tha (shayad Theme Editor se hataya gaya).
 - Collections: ek hi page par saare products (infinite scroll).
 - Pour Homme page: gift box upsell ki sahi price.
@@ -35,3 +35,4 @@
 - [x] Product page Judge.me reviews ka naya UI: LIVE (10 Dec).
 - [ ] Main site naya look (landing jaisa): temp link par, OK ke baad live.
 - [x] UK + Karachi address (alag alag): LIVE (17 Dec).
+- 19 Dec: Homepage wapas purana (12.12 landing hata di). Sale ka khatma Osama raat ko khud karega: 'Upto 50% Discount' section + nav ka '12.12 SALE' link tab hatana.

@@ -1,0 +1,57 @@
+diff --git a/landing-1212/assets/landing-1212.css b/landing-1212/assets/landing-1212.css
+index f0f6055..db62451 100644
+--- a/landing-1212/assets/landing-1212.css
++++ b/landing-1212/assets/landing-1212.css
+@@ -1288,3 +1288,7 @@ html.l1212-overlay #chat-bubble { opacity: 0 !important; pointer-events: none !i
+   .hx:has(.has-logo) .hx-tile:not(.is-feature) .hx-pic { height: auto; aspect-ratio: 4 / 5; }
+   .hx:has(.has-logo) .hx-pic { border-radius: 16px; }
+ }
++
++/* bag window: gift card link (Giftkarte box main theme ki side cart mein hai) */
++.cdr-gift { display: block; margin-top: 12px; text-align: center; font: 500 12.5px Inter, sans-serif; color: #2a2a2f; text-decoration: none; }
++.cdr-gift u { color: #0b0b0c; font-weight: 600; text-underline-offset: 3px; }
+diff --git a/landing-1212/snippets/landing-1212-drawer.liquid b/landing-1212/snippets/landing-1212-drawer.liquid
+index fd5b38d..8065ab7 100644
+--- a/landing-1212/snippets/landing-1212-drawer.liquid
++++ b/landing-1212/snippets/landing-1212-drawer.liquid
+@@ -31,6 +31,7 @@
+       <div class="cdr-btns">
+         <button class="cdr-checkout" type="submit" name="checkout">Checkout</button>
+         <a class="cdr-view" href="{{ routes.cart_url }}">View cart</a>
++        <a class="cdr-gift" href="/collections/all-in-one-sale-collection?giftcard=1">Have a gift card? <u>Apply it here</u></a>
+       </div>
+     </footer>
+     </form>
+diff --git a/snippets/render_bottom.liquid b/snippets/render_bottom.liquid
+index cc4d4bf..908dcf8 100644
+--- a/snippets/render_bottom.liquid
++++ b/snippets/render_bottom.liquid
+@@ -566,4 +566,26 @@
+   {%- if settings.colors_css %}<link rel="stylesheet" href="{{ 'colors.css' | asset_url }}" media="print" onload="this.media='all'">{% endif -%} 
+   {%- if settings.custom_css_t4s %}{{- 'custom.css' | asset_url | stylesheet_tag: preload: true -}}{% endif -%}
+   {%- if admin_sp %}<style>.t4s-section-admn-fixed { position: fixed;top: 100px;pointer-events: none; z-index: -1;opacity: 0; }.t4s-section-admn2-fixed { position: fixed;top: 100px;z-index: 468; }</style>{% endif -%}
+-  
+\ No newline at end of file
++  
++{%- comment -%} FA'RA: 12.12 homepage ki bag window se "gift card" link (?giftcard=1) par theme ki side cart khud khule (Giftkarte box isi mein aata hai) {%- endcomment -%}
++<script>
++  (function () {
++    if (!/[?&]giftcard=1\b/.test(location.search)) return;
++    var tries = 0;
++    function openCart() {
++      var drawer = document.getElementById('t4s-mini_cart');
++      if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
++        history.replaceState(null, '', location.pathname); // refresh par dobara na khule
++        return;
++      }
++      if (++tries > 20) return;
++      var trigger = [].filter.call(document.querySelectorAll('a[data-drawer-options*="t4s-mini_cart"]'), function (a) { return a.offsetParent; })[0];
++      if (trigger) {
++        trigger.addEventListener('click', function (e) { e.preventDefault(); }, { once: true }); // theme JS tayyar na ho to /cart par na jaye
++        trigger.click();
++      }
++      setTimeout(openCart, 700);
++    }
++    window.addEventListener('load', function () { setTimeout(openCart, 800); });
++  })();
++</script>

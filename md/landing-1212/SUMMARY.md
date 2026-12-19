@@ -1,6 +1,6 @@
 # FA'RA London 12.12 Landing Page: Summary
 
-Alag 12.12 sale landing page. Theme: **black & white**. Status (16 Dec 2026): **LIVE, faralondon.com ka homepage yahi hai** (20 Dec sale tak).
+Alag 12.12 sale landing page. Theme: **black & white**. Status (19 Dec 2026): homepage par ab PURANA main page hai (landing hata di gayi). Landing files live theme mein mojood hain (unused), preview: ?view=landing-1212.
 
 Page ki tarteeb: announcement bar, header + search + nav, hero, divider, countdown, **Upto 50% Off deals**, best sellers, collection, footer.
 
@@ -84,7 +84,7 @@ Theme folder (`local_theme_fara`) se PowerShell mein:
 - [ ] Sale poster "flat 20% off" ko store ke asli discount se milana.
 - [ ] Giftkarte bag window mein: ON HOLD.
 - [x] Live ho gaya (16 Dec).
-- [ ] 20 Dec ke baad purana homepage wapas lagana.
+- [x] Purana homepage wapas lag gaya (19 Dec). Landing dobara homepage banani ho: templates/page.landing-1212.json ko templates/index.json par copy karke push.
 
 ## Live kaise hoga (sirf approval ke baad)
 1. Is folder ki files live theme par `--nodelete` ke saath push.

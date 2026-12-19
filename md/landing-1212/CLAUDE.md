@@ -12,8 +12,9 @@ Pehle `MEMORY.md` (Osama ki pasand + technical notes) aur `SUMMARY.md` (status) 
 - Cards par View button nahi; sirf Add to bag / Choose option.
 - ON HOLD: Giftkarte (bag drawer). BaadMay badge cards par LAG GAYA (10 Dec, local test).
 
-## LIVE (16 Dec 2026 se): landing hi homepage hai
-- Live `templates/index.json` = `templates/page.landing-1212.json` ki copy (layout `landing-1212`). Landing mein template/settings badlo to index.json bhi update karo.
-- Ab preview ke baad bhi live par daalne se pehle Osama se poochna. Live push: `shopify theme push --path landing-1212 --theme 144548528304 --nodelete --allow-live --only <file>` (kabhi --nodelete/--only ke baghair nahi).
-- **Purana homepage wapas lana:** `backups/index.before-12.12.json` ko `templates/index.json` par copy karo aur sirf woh file live push karo (`--only templates/index.json`). Poori theme ka backup: "BACKUP live before 12.12 home 2026-12-16" (#151105437872).
-- Sale 20 Dec 2026 11:59 PM khatam: us ke baad purana homepage wapas lagana (Osama se confirm).
+## Status (19 Dec 2026): landing homepage nahi hai
+- Landing 16-19 Dec live homepage thi. 19 Dec ko Osama ke kehne par purana homepage wapas lagaya: live `templates/index.json` = `backups/index.before-12.12.json`.
+- Landing ki files live theme mein hain (unused): `layout/landing-1212.liquid`, `sections/landing-1212-*`, `snippets/landing-1212-*`, `assets/landing-1212*`, `assets/l1212-*`, `templates/page.landing-1212.json`. Alternate page: `/pages/locate-us?view=landing-1212`.
+- **Landing dobara homepage banani ho (Osama se poochkar):** `templates/page.landing-1212.json` ko `templates/index.json` par copy karo, phir `shopify theme push --theme 144548528304 --only templates/index.json --allow-live`. Pehle live index.json ka naya backup lo.
+- Landing mein kuch badlo to live push: `shopify theme push --path landing-1212 --theme 144548528304 --nodelete --allow-live --only <file>`.
+- Gift card link (ON HOLD): `backups/giftcard-link-on-hold.patch`. Main site naya look (ON HOLD, unapproved): `assets/fara-landing-look.css` + `snippets/render_bottom.liquid` (git mein nahi).

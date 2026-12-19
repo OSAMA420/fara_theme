@@ -62,3 +62,8 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - 17 Dec: Main footer mein ek bara icon dono address ke beech ajeeb lag raha tha; ab har address ki apni row + chhota icon, phone/email text ke seedh mein. Temp link par; live baqi.
 - 17 Dec: UK address bhi capital letters mein (teeno jagah). Temp link par; live baqi.
 - 17 Dec: Address wala kaam LIVE (main footer, contact page, 12.12 footer) aur git par.
+
+## 18 Dec 2026
+- Packing list PDF bani (FARA 15, Elvawn 1 order).
+- 19 Dec: Osama ke kehne par homepage wapas PURANA (backups/index.before-12.12.json -> live templates/index.json). Sale chalti rahegi (Osama raat ko khud khatam karega). Landing files live mein hain par homepage nahi; aaj 'Upto 50% Discount' section purane homepage par active hai. Git push baqi (poochna).
+- 19 Dec: Git ko live ke barabar kiya (homepage purana, settings_data footer live se). Keywords tag (Theme settings > General > Keywords for homepage mein theme ka default text) Osama ne filhal rehne diya.
