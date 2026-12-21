@@ -36,3 +36,4 @@
 - [ ] Main site naya look (landing jaisa): temp link par, OK ke baad live.
 - [x] UK + Karachi address (alag alag): LIVE (17 Dec).
 - 19 Dec: Homepage wapas purana (12.12 landing hata di). Sale ka khatma Osama raat ko khud karega: 'Upto 50% Discount' section + nav ka '12.12 SALE' link tab hatana.
+- [x] Homepage sale section sirf bundles, "Upto 30% Discount": LIVE (21 Dec). FARA-FAMILY bar chalu, 12.12 SALE menu band.

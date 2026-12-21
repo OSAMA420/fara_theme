@@ -67,3 +67,12 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - Packing list PDF bani (FARA 15, Elvawn 1 order).
 - 19 Dec: Osama ke kehne par homepage wapas PURANA (backups/index.before-12.12.json -> live templates/index.json). Sale chalti rahegi (Osama raat ko khud khatam karega). Landing files live mein hain par homepage nahi; aaj 'Upto 50% Discount' section purane homepage par active hai. Git push baqi (poochna).
 - 19 Dec: Git ko live ke barabar kiya (homepage purana, settings_data footer live se). Keywords tag (Theme settings > General > Keywords for homepage mein theme ka default text) Osama ne filhal rehne diya.
+
+## 21 Dec 2026
+- Packing list PDF bani (FARA 32 orders).
+
+## 21 Dec 2026 (sale khatam CSV)
+- Sale khatam karne ki do price-only CSV (live prices se): `exports/fara_end_sale_prices.csv` (36 rows: 100ML perfumes, Pour Homme gift box, discovery sets, Wild -> original; bundles wapas 20/25/30%) aur `exports/elvawn_end_sale_prices.csv` (9 rows, compare-at ko price). Testers/wallets/clutches/Impulse bundle ko nahi chhera. Import hui ya nahi, confirm nahi.
+- 21 Dec: Homepage sale section: Wild hata diya (sale khatam), heading 'Upto 30% Discount', subheading 'Bundle offers'; sirf 9 bundles (max discount asli 30%: Bundle of 4 21,000/30,000). sections/fara-sale-spotlight.liquid: bara product na ho to slider poori chaurai (fss-grid--solo). Temp link par; LIVE baqi. NOTE: repo mein 'blocks/' folder nahi hai (live mein ai_gen_block_70157b6 hai); local preview ke liye live se pull karna parta hai.
+- 21 Dec: LIVE: (1) homepage sale section = 'Upto 30% Discount' sirf 9 bundles (Wild hata). (2) Announcement bar: FARA-FAMILY 10% line chalu (announcement-bar-2 'disabled' hata diya; ab 3 messages rotate). (3) Menu se '12.12 SALE' band (desktop menu_sale1111 + mobile base_sale1111 'disabled': true, delete nahi; wapas chalu karne ke liye disabled hatao). Git push baqi (poochna).
+- 21 Dec: git ko live ke barabar kiya (sale section bundles, FARA-FAMILY bar, 12.12 menu band).

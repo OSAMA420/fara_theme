@@ -507,9 +507,8 @@
     "fara_sale_spotlight": {
       "type": "fara-sale-spotlight",
       "settings": {
-        "heading": "Upto 50% Discount",
-        "subheading": "Wild flat 50% off and bundle offers",
-        "hero_product": "wild-perfume-for-men",
+        "heading": "Upto 30% Discount",
+        "subheading": "Bundle offers",
         "bundles": [
           "bundle-of-four",
           "bundle-of-3-your-choice",
