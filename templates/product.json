@@ -390,6 +390,12 @@
             "title": "Reviews for \"[pr_title]\"",
             "review_liquid": ""
           }
+        },
+        "fara_voice_notes": {
+          "type": "fara_voice",
+          "settings": {
+            "heading": "What customers say"
+          }
         }
       },
       "block_order": [
@@ -406,6 +412,7 @@
         "sold_WgYb8V",
         "live_view_GkpBEf",
         "form_qcmcbq",
+        "fara_voice_notes",
         "notice_zd3XQC",
         "6927e5dd-04a4-4db6-a60c-76fab4d0069a",
         "8cb75c19-2a0d-4fb8-9e65-526f24de623b",

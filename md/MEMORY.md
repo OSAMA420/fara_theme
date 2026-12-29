@@ -76,3 +76,15 @@ Naya session shuru karte waqt `CLAUDE.md`, `SUMMARY.md` aur yeh file parhein. Na
 - 21 Dec: Homepage sale section: Wild hata diya (sale khatam), heading 'Upto 30% Discount', subheading 'Bundle offers'; sirf 9 bundles (max discount asli 30%: Bundle of 4 21,000/30,000). sections/fara-sale-spotlight.liquid: bara product na ho to slider poori chaurai (fss-grid--solo). Temp link par; LIVE baqi. NOTE: repo mein 'blocks/' folder nahi hai (live mein ai_gen_block_70157b6 hai); local preview ke liye live se pull karna parta hai.
 - 21 Dec: LIVE: (1) homepage sale section = 'Upto 30% Discount' sirf 9 bundles (Wild hata). (2) Announcement bar: FARA-FAMILY 10% line chalu (announcement-bar-2 'disabled' hata diya; ab 3 messages rotate). (3) Menu se '12.12 SALE' band (desktop menu_sale1111 + mobile base_sale1111 'disabled': true, delete nahi; wapas chalu karne ke liye disabled hatao). Git push baqi (poochna).
 - 21 Dec: git ko live ke barabar kiya (sale section bundles, FARA-FAMILY bar, 12.12 menu band).
+
+## 22 Dec 2026
+- Packing list PDF bani (FARA 12, Elvawn 1 order).
+- 2026-12-23: packing list bani (FARA 9, sirf 1 export, 0 cancelled; 1 "Your Choice" bundle order).
+- 2026-12-24: packing list bani (FARA 8, sirf 1 export, 0 cancelled, koi "Your Choice" nahi).
+- 2026-12-26: packing list bani (FARA 32, Elvawn 1, 0 cancelled; 1 "Your Choice" bundle order).
+- 2026-12-28: packing list bani (FARA 33, Elvawn 1, 0 cancelled; 1 "Your Choice" bundle order).
+- 2026-12-29: packing list bani (FARA 10, sirf 1 export, 0 cancelled, koi "Your Choice" nahi).
+- 29 Dec: Product page par 'What customers say' voice notes: main-product mein naya block 'fara_voice' (Theme Editor: heading + 5 voice slots: audio link, naam, shehar, photo, optional product), snippets/fara-voice-notes.liquid, product.json mein Add to cart ke neeche. SAMPLE awaz (assets/fara-voice-sample.mp3) sirf preview/Theme Editor mein, live par sirf asli audio dalne par section dikhta hai. Fake customer awaz live par nahi. Temp link (dev theme 151281991856) par; LIVE/git baqi. Dev preview ko --ignore assets/t4s_loader.svg bhi chahiye.
+- 29 Dec: Voice notes ab carousel (ek card + agle ki jhalak, dots + arrows, swipe). Temp link par; live baqi.
+- 29 Dec: Judge.me reviews ka naya UI (reference patchkraze.com): kaala gradient banner (score, stars, Judge.me ki photo gallery, Write a review, filter icon -> star lines, sort icon), neeche quote wale cards (avatar harf, Verified, tareekh, "More"). Sirf snippets/fara-reviews-ui.liquid badla. SIRF LOCAL (Osama: abhi local par rakho); live par purana 10 Dec wala UI. Voice notes bhi local hi.
+- 29 Dec: Osama ke kehne par LIVE + git: naya Judge.me reviews UI aur voice notes block. Voice notes customers ko abhi NAZAR NAHI aate (asli audio nahi dali gayi; sample sirf preview/Theme Editor mein).
