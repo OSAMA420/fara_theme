@@ -665,34 +665,8 @@ t4option0_0 | alt text
                           {%- if sp_msg != blank -%}<span class="t4s-pr-proof__msg">{{ sp_msg }}</span>{%- endif -%}
                         </span>
                       </div>
-                    {%- when 'notice' -%}
-                      {%- liquid
-                        assign nt_main = bk_stts.text
-                        assign nt_sub = bk_stts.subtext
-                        comment
-                          Blank on this product means nothing to say, so the bar stays
-                          off. Bind the text to a product metafield and leave it empty
-                          here to pick which products show it.
-                        endcomment
-                        if nt_main == blank and nt_sub == blank
-                          continue
-                        endif
-                        echo 'product-notice.css' | asset_url | stylesheet_tag
-                        assign nt_class = ''
-                        if bk_stts.visibility == 'mobile'
-                          assign nt_class = ' is--mobile-only'
-                        elsif bk_stts.visibility == 'desktop'
-                          assign nt_class = ' is--desktop-only'
-                        endif
-                      -%}
-                      <div class="t4s-pr-notice{{ nt_class }}" style="--nt-bg:{{ bk_stts.bg_color | default: '#c9c9c9' }};--nt-text:{{ bk_stts.text_color | default: '#1a1a1a' }};--nt-radius:{{ bk_stts.radius | default: 10 }}px;--nt-align:{{ bk_stts.align | default: 'center' }};--nt-space-top:{{ bk_stts.space_top | default: 0 }}px;--nt-space-bottom:{{ bk_stts.space_bottom | default: 12 }}px;--nt-pad-y:{{ bk_stts.pad_y | default: 12 }}px;--nt-pad-x:{{ bk_stts.pad_x | default: 16 }}px;--nt-size:{{ bk_stts.size | default: 15 }}px;--nt-size-sub:{{ bk_stts.size_sub | default: 14 }}px" {{ block.shopify_attributes }}>
-                        {%- comment -%}
-                          dir="auto" lets an Urdu line lay itself out right to left while
-                          an English line beside it stays left to right.
-                        {%- endcomment -%}
-                        {%- if nt_main != blank -%}<div class="t4s-pr-notice__main" dir="auto">{{ nt_main }}</div>{%- endif -%}
-                        {%- if nt_sub != blank -%}<div class="t4s-pr-notice__sub" dir="auto">{{ nt_sub }}</div>{%- endif -%}
-                      </div>
+                    {%- when 'fara_exchange' -%}
+                      <div {{ block.shopify_attributes }}>{%- render 'fara-exchange', product: product, st: bk_stts -%}</div>
                     {%- when 'comparison_image' -%}
                       {%- liquid
                         assign cmp_img = bk_stts.image
@@ -2791,135 +2765,18 @@ t4option0_0 | alt text
       ]
     },
     {
-      "type": "notice",
-      "name": "Notice bar",
-      "limit": 2,
+      "type": "fara_exchange",
+      "name": "Return & exchange label",
+      "limit": 1,
       "settings": [
-        {
-          "type": "paragraph",
-          "content": "A coloured bar for a short message, such as an open-parcel or check-before-pay note. Drag it below the product form to sit under Add to cart. It stays hidden on products where both text fields are empty, so connect them to product metafields (Settings > Custom data > Products) with the dynamic source icon and leave them blank here to choose which products show it."
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "Text",
-          "default": "<p>Open Parcel — Check Before Pay</p>"
-        },
-        {
-          "type": "richtext",
-          "id": "subtext",
-          "label": "Second line",
-          "info": "Optional, shown smaller under the first line. Urdu and English each lay themselves out the right way round."
-        },
-        {
-          "type": "select",
-          "id": "visibility",
-          "label": "Show on",
-          "default": "all",
-          "options": [
-            { "value": "all", "label": "All devices" },
-            { "value": "mobile", "label": "Mobile only" },
-            { "value": "desktop", "label": "Desktop only" }
-          ]
-        },
-        {
-          "type": "header",
-          "content": "+ Colours"
-        },
-        {
-          "type": "color",
-          "id": "bg_color",
-          "label": "Background",
-          "default": "#c9c9c9"
-        },
-        {
-          "type": "color",
-          "id": "text_color",
-          "label": "Text",
-          "default": "#1a1a1a"
-        },
-        {
-          "type": "header",
-          "content": "+ Layout"
-        },
-        {
-          "type": "select",
-          "id": "align",
-          "label": "Text alignment",
-          "default": "center",
-          "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
-          ]
-        },
-        {
-          "type": "range",
-          "id": "size",
-          "label": "Text size",
-          "min": 11,
-          "max": 22,
-          "step": 1,
-          "unit": "px",
-          "default": 15
-        },
-        {
-          "type": "range",
-          "id": "size_sub",
-          "label": "Second line size",
-          "min": 10,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "default": 14
-        },
-        {
-          "type": "range",
-          "id": "radius",
-          "label": "Corner radius",
-          "min": 0,
-          "max": 30,
-          "step": 2,
-          "unit": "px",
-          "default": 10
-        },
-        {
-          "type": "range",
-          "id": "pad_y",
-          "label": "Padding top and bottom",
-          "min": 4,
-          "max": 30,
-          "step": 2,
-          "unit": "px",
-          "default": 12
-        },
-        {
-          "type": "range",
-          "id": "pad_x",
-          "label": "Padding left and right",
-          "min": 4,
-          "max": 40,
-          "step": 2,
-          "unit": "px",
-          "default": 16
-        },
-        {
-          "type": "number",
-          "id": "space_top",
-          "label": "Space above (px)",
-          "info": "Type a negative number such as -12 to pull the bar closer to the button above, which already leaves a 20px gap of its own. -20 closes it completely. A slider cannot take negatives, which is why this is a typed field.",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "space_bottom",
-          "label": "Space below",
-          "min": 0,
-          "max": 40,
-          "step": 2,
-          "unit": "px",
-          "default": 12
-        }
+        { "type": "paragraph", "content": "Shows only on products that can be returned or exchanged (100ML, 50ML, gift boxes, bundles). Hidden on 10ML, 3ML testers, discovery sets and wallets." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "14-Day Easy Return & Exchange" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "sizes", "label": "Available on (comma separated)", "default": "100ML, 50ML, Gift boxes" },
+        { "type": "text", "id": "point_1", "label": "Point 1" },
+        { "type": "text", "id": "point_2", "label": "Point 2" },
+        { "type": "url", "id": "link", "label": "Policy link" },
+        { "type": "text", "id": "link_text", "label": "Link text", "default": "Conditions and charges" }
       ]
     },
     {

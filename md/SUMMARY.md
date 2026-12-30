@@ -8,6 +8,7 @@
 - **Menu:** "12.12 SALE" links band (`disabled`, delete nahi).
 - **Footer + Contact page:** UK aur Pakistan (Karachi) address alag alag.
 - **Product page:** naya Judge.me reviews design (kaala banner + cards). Star Walker card par sirf 100ML price.
+- **Return / refund policy (30 Dec):** 14 din, sirf 100ML / 50ML / gift box, Rs 500 (250 + 250) refund se kat-te hain, 3-5 working days. Label product pages par (`snippets/fara-exchange.liquid`), policy page ka text `page-content/re-and-exchange.html`, FAQ `templates/page.faq.json`: badlein to teeno saath.
 - **Product page voice notes:** code live, lekin customers ko chhupa (asli audio nahi dali gayi).
 - **Imperial Vanilla + Impulse bundle page** (`/products/bundle-offer-imperial-vanilla-impulse`, purana link redirect)**:** description mein dono perfumes ke icon wale notes (desktop tabs, mobile tabs + swipe, ek waqt mein ek card). 30 Dec.
 - **Collections:** ek hi page par saare products (infinite scroll).

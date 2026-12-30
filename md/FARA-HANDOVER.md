@@ -106,7 +106,6 @@ Purane teen (Grid / Carousel / Packery) waise ke waise hain.
 
 ```
 assets/product-social-proof.css
-assets/product-notice.css
 assets/product-badges.css
 assets/product-comparison-image.css
 assets/product-feature-highlights.css
@@ -141,8 +140,6 @@ nazar hi nahi aayegi.
 |---|---|---|
 | **Social proof bar** | `custom.proof_names` | Single line text |
 | | `custom.proof_message` | Rich text |
-| **Notice bar** | `custom.notice_text` | Rich text |
-| | `custom.notice_sub` | Rich text |
 | **Product badges** | `custom.badge1_icon` … `custom.badge3_icon` | Single line text |
 | | `custom.badge1_text` … `custom.badge3_text` | Single line text |
 | **Comparison image** | `custom.compare_chart` | File |

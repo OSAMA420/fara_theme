@@ -1,0 +1,69 @@
+{%- comment -%}
+  FA'RA: Add to cart ke neeche "14-Day Easy Return & Exchange" label.
+  Sirf un products par jin ka return / exchange hota hai (100ML, 50ML, un ke gift box aur bundles).
+  10ML, 3ML testers, discovery sets, wallets aur shipping product par KUCH NAHI dikhta.
+  Policy: /pages/re-and-exchange (policy badle to yahan ka text bhi milao).
+
+  Accepts: product, st (block settings: heading, text, sizes (comma se alag), point_1, point_2, link, link_text)
+{%- endcomment -%}
+{%- liquid
+  assign ok = true
+  assign t = product.title | append: ' ' | append: product.handle | append: ' ' | append: product.type | downcase
+  assign skip_words = '10ml,10 ml,3ml,3 ml,tester,vial,atomizer,discovery,wallet,clutch' | split: ','
+  for w in skip_words
+    if t contains w
+      assign ok = false
+    endif
+  endfor
+  assign skip_collections = '10ml-all-in-one-collection,testers-3ml,original-leather-wallets,atomizer' | split: ','
+  for c in product.collections
+    if skip_collections contains c.handle
+      assign ok = false
+    endif
+  endfor
+  if product.handle == 'shipping' or product.gift_card? or st.heading == blank
+    assign ok = false
+  endif
+-%}
+{%- if ok -%}
+<div class="fxc">
+  <div class="fxc-top">
+    <span class="fxc-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 9h13.5M14 5.5 17.5 9 14 12.5M20 15H6.5M10 11.5 6.5 15l3.5 3.5"/></svg>
+    </span>
+    <div class="fxc-text">
+      <p class="fxc-title">{{ st.heading | escape }}</p>
+      {%- if st.text != blank -%}<p class="fxc-sub">{{ st.text | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+  {%- if st.sizes != blank -%}
+    {%- assign sizes = st.sizes | split: ',' -%}
+    <div class="fxc-sizes">
+      <span>Available on</span>
+      {%- for z in sizes -%}<b>{{ z | strip | escape }}</b>{%- endfor -%}
+    </div>
+  {%- endif -%}
+  {%- if st.point_1 != blank or st.point_2 != blank or st.link != blank -%}
+    <ul class="fxc-points">
+      {%- if st.point_1 != blank -%}<li>{{ st.point_1 | escape }}</li>{%- endif -%}
+      {%- if st.point_2 != blank -%}<li>{{ st.point_2 | escape }}</li>{%- endif -%}
+    </ul>
+    {%- if st.link != blank and st.link_text != blank -%}<a class="fxc-link" href="{{ st.link }}">{{ st.link_text | escape }}</a>{%- endif -%}
+  {%- endif -%}
+</div>
+<style>
+  .fxc{margin:20px 0;padding:14px 16px;border:1px solid #e2ddd2;border-radius:16px;background:#faf8f4;color:#222}
+  .fxc-top{display:flex;align-items:center;gap:12px}
+  .fxc-icon{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#222}
+  .fxc-icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .fxc .fxc-title{margin:0;font-size:16px;font-weight:600;line-height:1.3;color:#111}
+  .fxc .fxc-sub{margin:2px 0 0;font-size:13px;line-height:1.45;color:#555}
+  .fxc-sizes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:#555}
+  .fxc-sizes span{margin-right:2px}
+  .fxc-sizes b{padding:4px 11px;border:1px solid #222;border-radius:999px;background:#fff;font-size:12.5px;font-weight:600;line-height:1.3;color:#111;white-space:nowrap}
+  .fxc .fxc-points{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e9e4d9;list-style:none;display:grid;gap:7px}
+  .fxc .fxc-points li{position:relative;margin:0;padding:0 0 0 24px;list-style:none;font-size:13px;line-height:1.45;color:#333}
+  .fxc .fxc-points li::before{content:'';position:absolute;left:4px;top:3px;width:6px;height:11px;border:solid #2e7d4f;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .fxc .fxc-link{display:inline-block;margin:10px 0 0 24px;font-size:13px;color:#222;text-decoration:underline;text-underline-offset:3px}
+</style>
+{%- endif -%}

@@ -1,0 +1,14 @@
+{
+  "impulse": {
+    "notice_text": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"🤝Shop Worry-Free\"}]}]}",
+    "notice_sub": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\" Love It or Get Your Money Back\"}]}]}"
+  },
+  "imperial-vanilla": {
+    "notice_text": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"🤝Shop Worry-Free\"}]}]}",
+    "notice_sub": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\" Love It or Get Your Money Back\"}]}]}"
+  },
+  "bundle-offer-imperial-vanilla-impulse": {
+    "notice_text": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"🤝Shop Worry-Free\"}]}]}",
+    "notice_sub": "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\" Love It or Get Your Money Back\"}]}]}"
+  }
+}

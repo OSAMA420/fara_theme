@@ -234,22 +234,16 @@
             "advance_pr_list": []
           }
         },
-        "notice_zd3XQC": {
-          "type": "notice",
+        "fara_exchange_label": {
+          "type": "fara_exchange",
           "settings": {
-            "text": "{{ product.metafields.custom.notice_text | metafield_tag }}",
-            "subtext": "{{ product.metafields.custom.notice_sub | metafield_tag }}",
-            "visibility": "all",
-            "bg_color": "#efefef",
-            "text_color": "#1a1a1a",
-            "align": "center",
-            "size": 15,
-            "size_sub": 14,
-            "radius": 20,
-            "pad_y": 12,
-            "pad_x": 12,
-            "space_top": -35,
-            "space_bottom": 12
+            "heading": "14-Day Easy Return & Exchange",
+            "text": "Not your scent? Exchange it or get a refund.",
+            "sizes": "100ML, 50ML, Gift boxes",
+            "point_1": "Keep it unused, in its original box",
+            "point_2": "Arrived damaged or leaking? Tell us within 24 hours for a replacement or refund",
+            "link": "shopify://pages/re-and-exchange",
+            "link_text": "Conditions and charges"
           }
         },
         "6927e5dd-04a4-4db6-a60c-76fab4d0069a": {
@@ -413,7 +407,7 @@
         "live_view_GkpBEf",
         "form_qcmcbq",
         "fara_voice_notes",
-        "notice_zd3XQC",
+        "fara_exchange_label",
         "6927e5dd-04a4-4db6-a60c-76fab4d0069a",
         "8cb75c19-2a0d-4fb8-9e65-526f24de623b",
         "review_slider_BiWEht",
