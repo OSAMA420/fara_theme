@@ -40,3 +40,14 @@ Saari .md files `md/` folder mein rakhni hain (feature ki files `md/<feature>/` 
 
 ## Local preview
 - Pehle local: `.\dev.ps1` (hot-reload http://127.0.0.1:9292, live store ko nahi chhoota). Theek lage to Osama se poochna, phir deploy.
+- `md/SESSION-HANDOVER.md`: naya session shuru ho to sab se pehle yeh (30 Dec 2026 tak ki surat-e-haal aur pending).
+
+## Kaam karne ka tareeqa (Dec 2026 se seekha)
+- Pehle preview dikhao (local ya temp link), Osama dekhe, phir live. "git + live push" = pehle pull (GitHub aur live ki
+  files dono compare), phir dono; akela "git push" = sirf git.
+- Live push se pehle jo file badli hai usay live se pull karke milao (Theme Editor mein change ho sakta hai).
+- Nakli reviews / customer awaz live par kabhi nahi. Voice note samples sirf preview aur Theme Editor mein.
+- Cards / lists mein Osama ko carousel (swipe + dots + arrows) pasand hai, lambi list nahi; ek waqt mein sirf ek card, side se agle card ki jhalak nahi; mobile par pehle check.
+- Local preview jab `dev.ps1` atke: temp folder mein theme copy (on-hold files HEAD wali), `shopify theme pull --only
+  "blocks/*"` usmein (repo mein `blocks/` nahi), phir `shopify theme dev --path <temp> --ignore assets/custom.css
+  --ignore assets/t4s_loader.svg`. Temp link: `?preview_theme_id=<server output wala id>`. localhost par Giftkarte nahi chalta.

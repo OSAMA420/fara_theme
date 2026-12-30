@@ -1,42 +1,41 @@
-# FA'RA London: Summary (aakhri update 14 Dec 2026)
+# FA'RA London: Summary (aakhri update 30 Dec 2026)
 
-## Live theme par
-- Homepage: PURANA main page (19 Dec ko 12.12 landing hata kar wapas lagaya; landing 16-19 Dec homepage thi). Landing files live theme mein mojood par unused. Sale (Upto 50% Discount section + nav ka 12.12 SALE link) Osama raat ko khud khatam karega.
-- Nav: 11.11 SALE option (blink ke saath) aur "CLEARANCE SALE" spelling fix push hui thi. 23 Nov ko desktop nav mein 11.11 nazar nahi aa raha tha (shayad Theme Editor se hataya gaya).
-- Collections: ek hi page par saare products (infinite scroll).
-- Pour Homme page: gift box upsell ki sahi price.
+## Live theme par (`unsen-v1-9-3-1` #144548528304)
+- **Homepage:** purana main page (12.12 landing 16-19 Dec homepage thi, phir hata di).
+- **Homepage sale section:** "Upto 30% Discount", sirf 9 bundles (Wild hata diya).
+- **Announcement bar:** FARA-FAMILY 10% code, Free Shipping (Rs 3,950+), 65+ stores.
+- **Menu:** "12.12 SALE" links band (`disabled`, delete nahi).
+- **Footer + Contact page:** UK aur Pakistan (Karachi) address alag alag.
+- **Product page:** naya Judge.me reviews design (kaala banner + cards). Star Walker card par sirf 100ML price.
+- **Product page voice notes:** code live, lekin customers ko chhupa (asli audio nahi dali gayi).
+- **Impulse + Imperial Vanilla bundle page:** description mein dono perfumes ke icon wale notes (desktop tabs, mobile tabs + swipe, ek waqt mein ek card). 30 Dec.
+- **Collections:** ek hi page par saare products (infinite scroll).
+
+Git: `main` GitHub ke barabar, aakhri code commit: bundle page notes (30 Dec).
+
+## 12.12 landing page
+- Ab homepage nahi. Files live theme mein unused; page `?view=landing-1212` se.
+- Detail aur dobara lagane ka tareeqa: `md/landing-1212/CLAUDE.md`.
+
+## Pending / Osama ke faisle
+- [ ] Voice notes: 2-3 asli customers ki audio (ijazat ke saath), naam aur shehar.
+- [ ] Collection pages par "Your Choice" bundles ka "Add to cart" perfume chune baghair add karta hai (search aur product page ke sticky bar se bhi): theek karna?
+- [ ] `VenoBox is not defined` console error (`snippets/product-price.liquid`): theek karne ki tajweez di thi.
+- [ ] Keywords meta tag mein theme ka default text: Osama ne filhal rehne diya.
+- [x] Mobile sticky Add to Cart: pehle se live (30 Dec test). [ ] BaadMay: cards par 'Pay only ... now' text badalna?
+
+## ON HOLD (bina Osama ke kahe na chhero)
+- Voice notes carousel (ek waqt mein ek card, awaz rukna, neeche jagah): `snippets/fara-voice-notes.liquid` ka uncommitted hissa. Sirf local/preview.
+- `layout/theme.liquid` aur `snippets/cart-exit-offer.liquid` (cart exit offer).
+- Gift card link landing bag window mein (`backups/giftcard-link-on-hold.patch`).
+- Main site ka naya look (landing jaisa font + background): `assets/fara-landing-look.css` +
+  `snippets/render_bottom.liquid` ka uncommitted hissa. Sirf local.
 
 ## Roz ka kaam
-- Packing list PDF: `Product_Export/` mein orders export daalo, phir "packing list bana do". Script `packing-list/make-packing-list.js`, output `orders_packing_list.pdf` (root).
-
-- Homepage: "Upto 50% Discount" section (Wild + bundles). Cards par Star Walker ki sirf 100ML price. Product page par naya Judge.me reviews UI.
+- Packing list PDF: `Product_Export/` mein orders export daalo, phir "packing list bana do".
+  Script `packing-list/make-packing-list.js`, output `orders_packing_list.pdf` (root). Log `md/MEMORY.md` mein.
 
 ## Store mein (Admin se)
 - Star Walker: 100 ML aur 50 ML do variants.
-- "Best Perfumes For Men" collection (`/collections/men`), 14 products, published.
+- "Best Perfumes For Men" collection (`/collections/men`), published.
 - "All in One Sale Collection".
-
-## Abhi chal raha kaam: 12.12 landing page
-- Folder `landing-1212/`. Sirf preview par (unpublished theme 150977347760), live nahi.
-- 14 Dec: 'Upto 50% Off' deals section aur speed fixes preview aur git par.
-- Preview: https://faralondon.com/pages/locate-us?view=landing-1212&preview_theme_id=150977347760
-- Detail: `md/landing-1212/SUMMARY.md`.
-
-## Pending / Osama ke faisle
-- Sale hatane ki CSV: `exports/fara_final_v3_...csv` bana di thi; import hui ya nahi, confirm nahi.
-- Star Walker 50 ML alag product bhi hai (duplicate); draft/delete ka faisla.
-- Star Walker variants ka stock (200 + 200) set hua ya nahi, confirm nahi.
-- Homepage redesign mockup: feedback ka intezar.
-- Mobile sticky Add to Cart aur BaadMay text.
-- Cart exit offer: ON HOLD.
-- [x] Star Walker card sirf 100ML price: LIVE (10 Dec).
-- [x] Homepage 'Upto 50% Discount' section (Wild + bundles): LIVE (10 Dec).
-- [ ] Collection pages ke cards par 'Your Choice' bundles seedha cart mein add hote hain (perfume chune baghair) — theek karna?
-- [x] Product page Judge.me reviews ka naya UI: LIVE (10 Dec).
-- [ ] Main site naya look (landing jaisa): temp link par, OK ke baad live.
-- [x] UK + Karachi address (alag alag): LIVE (17 Dec).
-- 19 Dec: Homepage wapas purana (12.12 landing hata di). Sale ka khatma Osama raat ko khud karega: 'Upto 50% Discount' section + nav ka '12.12 SALE' link tab hatana.
-- [x] Homepage sale section sirf bundles, "Upto 30% Discount": LIVE (21 Dec). FARA-FAMILY bar chalu, 12.12 SALE menu band.
-- [x] Voice notes code: live (29 Dec).
-- [x] Reviews ka naya banner UI: LIVE (29 Dec).
-- [ ] Voice notes block live hai lekin chhupa: asli customer audio (ijazat ke saath) chahiye.

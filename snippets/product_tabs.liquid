@@ -178,7 +178,7 @@
               {%- when 'tab_des' %}
                 <div class="t4s-tab-wrapper{{ class_first_tab }}" data-t4s-tab-wrapper timeline hdt-reveal="slide-in">
                   <a id="t44_{{ bk_id }}" href="#{{ idTabDes }}" rel="nofollow" class="t4s-tab__title t4s-fwm t4s-ch" data-t4s-tab-item data-no-instant><span class="t4s-tab__text">{{ bk_stts.title | escape }}</span><span class="t4s-tab__icon"></span></a>
-                  <div id="{{ idTabDes }}" class="t4s-rte t4s-tab-content{{ class_first_tab }}" data-t4s-tab-content>{{- product.description -}}</div>
+                  <div id="{{ idTabDes }}" class="t4s-rte t4s-tab-content{{ class_first_tab }}" data-t4s-tab-content>{%- if product.handle == 'bundle-offer-impulse-imperial-vanilla' -%}{%- render 'fara-bundle-notes', product: product -%}{%- else -%}{{- product.description -}}{%- endif -%}</div>
                 </div>
                 {%- assign forloop_first = false %}{% assign isEmty = false -%}
 

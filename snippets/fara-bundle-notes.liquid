@@ -1,0 +1,174 @@
+{%- comment -%}
+  FA'RA: do perfumes wale bundle ki description mein dono ke icon wale notes.
+  Mobile: tabs + swipe cards. Desktop: tabs, ek waqt mein ek perfume.
+
+  Notes, icons aur scent profile har perfume ki APNI product description se aate hain
+  (wahan badlo to yahan khud badal jayega). Notes na milen to bundle ki aam description dikhti hai.
+
+  Accepts: product (bundle)
+  Usage:   {%- render 'fara-bundle-notes', product: product -%}  (snippets/product_tabs.liquid)
+{%- endcomment -%}
+{%- liquid
+  assign p1 = all_products['impulse']
+  assign p2 = all_products['imperial-vanilla']
+  assign ready = false
+  if p1.description contains 'Top Notes</strong>' and p2.description contains 'Top Notes</strong>'
+    assign ready = true
+  endif
+  assign groups = 'Top,Heart,Base' | split: ','
+-%}
+{%- if ready == false -%}
+  {{- product.description -}}
+{%- else -%}
+<div class="fbn" data-fbn>
+  <h3 class="fbn-title">What you will smell</h3>
+
+  <div class="fbn-tabs" role="group" aria-label="Choose a perfume">
+    <button type="button" class="fbn-tab fbn-c1 is-on" data-fbn-tab aria-pressed="true"><i></i>Impulse</button>
+    <button type="button" class="fbn-tab fbn-c2" data-fbn-tab aria-pressed="false"><i></i>Imperial Vanilla</button>
+  </div>
+
+  <div class="fbn-track" data-fbn-track>
+    {%- for n in (1..2) -%}
+      {%- liquid
+        if n == 1
+          assign p = p1
+          assign name = 'Impulse'
+          assign photo = images['impulse_single_white_bg_jpg.jpg'] | default: p1.featured_image
+        else
+          assign p = p2
+          assign name = 'Imperial Vanilla'
+          assign photo = images['IMG_0758.png'] | default: p2.featured_image
+        endif
+        assign profile = p.description | split: 'SCENT PROFILE</h5>'
+      -%}
+      <article class="fbn-card fbn-c{{ n }}{% if n == 1 %} is-on{% endif %}" data-fbn-card>
+        <div class="fbn-head">
+          <div class="fbn-photo"><img src="{{ photo | image_url: width: 600 }}" alt="{{ name }} perfume bottle" width="600" height="600" loading="lazy"></div>
+          <div class="fbn-who">
+            <h4>{{ name }}</h4>
+            {%- if profile.size > 1 -%}<h5>Scent profile</h5><p>{{ profile | last | strip_html | strip }}</p>{%- endif -%}
+          </div>
+        </div>
+        <div class="fbn-notes">
+          {%- for g in groups -%}
+            {%- liquid
+              assign mark = g | append: ' Notes</strong>'
+              assign parts = p.description | split: mark
+              if parts.size < 2
+                continue
+              endif
+              assign imgs = parts | last | split: '<strong>' | first | split: '<img '
+            -%}
+            <div class="fbn-row">
+              <h5>{{ g }} notes</h5>
+              <ul>
+                {%- for im in imgs offset: 1 -%}
+                  {%- liquid
+                    assign src = im | split: 'src="' | last | split: '"' | first
+                    assign alt = im | split: 'alt="' | last | split: '"' | first
+                    if src contains '?'
+                      assign src = src | append: '&width=160'
+                    endif
+                  -%}
+                  <li><img src="{{ src }}" alt="" width="60" height="60" loading="lazy"><span>{{ alt }}</span></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endfor -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .fbn{color:#111;max-width:1000px;margin:0 auto}
+  .fbn-c1{--fbn-c:#0b4b52;--fbn-t:#e8f1f1}
+  .fbn-c2{--fbn-c:#6a1029;--fbn-t:#f7eaed}
+  .fbn h3.fbn-title{font-size:18px;font-weight:600;line-height:1.3;margin:0 0 14px;color:#111;text-transform:none}
+  .fbn-tabs{display:flex;gap:8px;margin:0 0 14px}
+  .fbn .fbn-tab{flex:1 1 0;min-height:44px;padding:8px 6px;border:1px solid #d5d5d5;border-radius:99px;background:#fff;color:#333;font:inherit;font-size:13.5px;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+  .fbn-tab i{display:inline-block;width:9px;height:9px;margin-inline-end:7px;border-radius:50%;background:var(--fbn-c)}
+  .fbn .fbn-tab.is-on{background:var(--fbn-c);border-color:var(--fbn-c);color:#fff}
+  .fbn-tab.is-on i{background:#fff}
+  .fbn-tab:focus-visible{outline:2px solid var(--fbn-c);outline-offset:2px}
+  .fbn-card{background:#fff;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden}
+  .fbn-head{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 6px;background:var(--fbn-t);overflow:hidden}
+  .fbn-photo{flex:none;width:100px;overflow:hidden;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 82%,transparent 98%);mask-image:linear-gradient(#000 82%,transparent 98%)}
+  .fbn .fbn-photo img{display:block;width:100%;height:auto;margin:0}
+  .fbn .fbn-c1 .fbn-photo img{transform:scale(1.3) translateY(2%)}
+  .fbn .fbn-who h4{margin:0;font-size:19px;font-weight:600;line-height:1.2;color:var(--fbn-c);text-transform:none}
+  .fbn .fbn-who h5{margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.3;color:#111;text-transform:none}
+  .fbn .fbn-who p{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:#333}
+  .fbn-notes{padding:0 8px 16px}
+  .fbn-row{padding-top:14px}
+  .fbn .fbn-row h5{margin:0 0 8px 6px;font-size:13px;font-weight:600;line-height:1.3;color:var(--fbn-c);text-transform:none}
+  .fbn .fbn-row ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 2px;margin:0;padding:0;list-style:none}
+  .fbn .fbn-row li{margin:0;padding:0;list-style:none;text-align:center}
+  .fbn .fbn-row li img{display:block;width:46px;height:46px;margin:0 auto 5px;border-radius:50%;object-fit:cover}
+  .fbn .fbn-row li span{display:block;font-size:11px;line-height:1.25;color:#333}
+
+  @media (max-width:767px){
+    .fbn{margin:0 -12px}
+    .fbn-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .fbn-track::-webkit-scrollbar{display:none}
+    .fbn-card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+  }
+  @media (max-width:374px){
+    .fbn .fbn-row ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .fbn .fbn-row li span{font-size:10.5px}
+    .fbn .fbn-tab{font-size:12.5px}
+  }
+  @media (min-width:768px){
+    .fbn h3.fbn-title{font-size:22px;text-align:center;margin-bottom:18px}
+    .fbn-tabs{justify-content:center;margin-bottom:20px}
+    .fbn .fbn-tab{flex:0 0 200px;font-size:15px}
+    .fbn-card{display:none}
+    .fbn-card.is-on{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+    .fbn-head{flex-direction:column;justify-content:center;gap:6px;padding:26px 24px;text-align:center}
+    .fbn-photo{width:210px}
+    .fbn .fbn-who h4{font-size:26px}
+    .fbn .fbn-who h5{font-size:15px;margin-top:12px}
+    .fbn .fbn-who p{font-size:14.5px;margin-top:4px}
+    .fbn-notes{padding:12px 26px 28px}
+    .fbn-row{padding-top:18px}
+    .fbn .fbn-row h5{font-size:15px;margin:0 0 10px 14px}
+    .fbn .fbn-row ul{grid-template-columns:repeat(5,minmax(0,92px))}
+    .fbn .fbn-row li img{width:62px;height:62px;margin-bottom:6px}
+    .fbn .fbn-row li span{font-size:12.5px}
+  }
+</style>
+<script>
+  document.querySelectorAll('[data-fbn]:not([data-fbn-ready])').forEach(function (root) {
+    root.setAttribute('data-fbn-ready', '');
+    var tabs = root.querySelectorAll('[data-fbn-tab]');
+    var cards = root.querySelectorAll('[data-fbn-card]');
+    var track = root.querySelector('[data-fbn-track]');
+    var mobile = window.matchMedia('(max-width:767px)');
+    var current = 0;
+
+    function select(i) {
+      current = i;
+      tabs.forEach(function (t, k) {
+        t.classList.toggle('is-on', k === i);
+        t.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      cards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+    }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        if (mobile.matches) track.scrollTo({ left: i ? maxScroll() : 0, behavior: 'smooth' }); // tab scroll ke saath badalta hai
+        else select(i);
+      });
+    });
+    track.addEventListener('scroll', function () {
+      if (!mobile.matches) return;
+      var i = track.scrollLeft > maxScroll() / 2 ? 1 : 0;
+      if (i !== current) select(i);
+    }, { passive: true });
+  });
+</script>
+{%- endif -%}
