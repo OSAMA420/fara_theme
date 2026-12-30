@@ -14,10 +14,9 @@
       "blocks": {
         "image_parent_YUtcxT": {
           "type": "image_parent",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Luxury_11.11_Perfume_Sale_Banner.png",
-            "image_mb": "shopify://shop_images/11.11_Perfume_Sale_Poster.png",
+            "image": "shopify://shop_images/Elegant_New_Year_Sale_Banner.png",
+            "image_mb": "shopify://shop_images/New_Year_Sale_Gift_Box_Poster.png",
             "image_position": "8",
             "cl_img": "",
             "link_img1": "shopify://collections/all-in-one-sale-collection",
@@ -509,6 +508,7 @@
       "settings": {
         "heading": "Upto 30% Discount",
         "subheading": "Bundle offers",
+        "hero_product": "wild-perfume-for-men",
         "bundles": [
           "bundle-of-four",
           "bundle-of-3-your-choice",
@@ -518,7 +518,7 @@
           "bundle-offer-closure-legend-night",
           "bundle-offer-true-love-closure",
           "bundle-offer-true-love-legend-night",
-          "bundle-offer-impulse-imperial-vanilla"
+          "bundle-offer-imperial-vanilla-impulse"
         ]
       }
     },

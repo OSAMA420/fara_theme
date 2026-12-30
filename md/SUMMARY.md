@@ -2,13 +2,13 @@
 
 ## Live theme par (`unsen-v1-9-3-1` #144548528304)
 - **Homepage:** purana main page (12.12 landing 16-19 Dec homepage thi, phir hata di).
-- **Homepage sale section:** "Upto 30% Discount", sirf 9 bundles (Wild hata diya).
+- **Homepage sale section:** "Upto 30% Discount", 9 bundles + Wild bara card (Theme Editor se wapas aaya). Upar New Year banner.
 - **Announcement bar:** FARA-FAMILY 10% code, Free Shipping (Rs 3,950+), 65+ stores.
 - **Menu:** "12.12 SALE" links band (`disabled`, delete nahi).
 - **Footer + Contact page:** UK aur Pakistan (Karachi) address alag alag.
 - **Product page:** naya Judge.me reviews design (kaala banner + cards). Star Walker card par sirf 100ML price.
 - **Product page voice notes:** code live, lekin customers ko chhupa (asli audio nahi dali gayi).
-- **Impulse + Imperial Vanilla bundle page:** description mein dono perfumes ke icon wale notes (desktop tabs, mobile tabs + swipe, ek waqt mein ek card). 30 Dec.
+- **Imperial Vanilla + Impulse bundle page** (`/products/bundle-offer-imperial-vanilla-impulse`, purana link redirect)**:** description mein dono perfumes ke icon wale notes (desktop tabs, mobile tabs + swipe, ek waqt mein ek card). 30 Dec.
 - **Collections:** ek hi page par saare products (infinite scroll).
 
 Git: `main` GitHub ke barabar, aakhri code commit: bundle page notes (30 Dec).

@@ -9,8 +9,8 @@
   Usage:   {%- render 'fara-bundle-notes', product: product -%}  (snippets/product_tabs.liquid)
 {%- endcomment -%}
 {%- liquid
-  assign p1 = all_products['impulse']
-  assign p2 = all_products['imperial-vanilla']
+  assign p1 = all_products['imperial-vanilla']
+  assign p2 = all_products['impulse']
   assign ready = false
   if p1.description contains 'Top Notes</strong>' and p2.description contains 'Top Notes</strong>'
     assign ready = true
@@ -24,8 +24,8 @@
   <h3 class="fbn-title">What you will smell</h3>
 
   <div class="fbn-tabs" role="group" aria-label="Choose a perfume">
-    <button type="button" class="fbn-tab fbn-c1 is-on" data-fbn-tab aria-pressed="true"><i></i>Impulse</button>
-    <button type="button" class="fbn-tab fbn-c2" data-fbn-tab aria-pressed="false"><i></i>Imperial Vanilla</button>
+    <button type="button" class="fbn-tab fbn-c1 is-on" data-fbn-tab aria-pressed="true"><i></i>Imperial Vanilla</button>
+    <button type="button" class="fbn-tab fbn-c2" data-fbn-tab aria-pressed="false"><i></i>Impulse</button>
   </div>
 
   <div class="fbn-track" data-fbn-track>
@@ -33,12 +33,12 @@
       {%- liquid
         if n == 1
           assign p = p1
-          assign name = 'Impulse'
-          assign photo = images['impulse_single_white_bg_jpg.jpg'] | default: p1.featured_image
+          assign name = 'Imperial Vanilla'
+          assign photo = images['IMG_0758.png'] | default: p1.featured_image
         else
           assign p = p2
-          assign name = 'Imperial Vanilla'
-          assign photo = images['IMG_0758.png'] | default: p2.featured_image
+          assign name = 'Impulse'
+          assign photo = images['impulse_single_white_bg_jpg.jpg'] | default: p2.featured_image
         endif
         assign profile = p.description | split: 'SCENT PROFILE</h5>'
       -%}
@@ -84,8 +84,8 @@
 
 <style>
   .fbn{color:#111;max-width:1000px;margin:0 auto}
-  .fbn-c1{--fbn-c:#0b4b52;--fbn-t:#e8f1f1}
-  .fbn-c2{--fbn-c:#6a1029;--fbn-t:#f7eaed}
+  .fbn-c1{--fbn-c:#6a1029;--fbn-t:#f7eaed}
+  .fbn-c2{--fbn-c:#0b4b52;--fbn-t:#e8f1f1}
   .fbn h3.fbn-title{font-size:18px;font-weight:600;line-height:1.3;margin:0 0 14px;color:#111;text-transform:none}
   .fbn-tabs{display:flex;gap:8px;margin:0 0 14px}
   .fbn .fbn-tab{flex:1 1 0;min-height:44px;padding:8px 6px;border:1px solid #d5d5d5;border-radius:99px;background:#fff;color:#333;font:inherit;font-size:13.5px;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
@@ -97,7 +97,7 @@
   .fbn-head{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 6px;background:var(--fbn-t);overflow:hidden}
   .fbn-photo{flex:none;width:100px;overflow:hidden;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 82%,transparent 98%);mask-image:linear-gradient(#000 82%,transparent 98%)}
   .fbn .fbn-photo img{display:block;width:100%;height:auto;margin:0}
-  .fbn .fbn-c1 .fbn-photo img{transform:scale(1.3) translateY(2%)}
+  .fbn .fbn-c2 .fbn-photo img{transform:scale(1.3) translateY(2%)}
   .fbn .fbn-who h4{margin:0;font-size:19px;font-weight:600;line-height:1.2;color:var(--fbn-c);text-transform:none}
   .fbn .fbn-who h5{margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.3;color:#111;text-transform:none}
   .fbn .fbn-who p{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:#333}
