@@ -3,6 +3,7 @@
 ## Live theme par (`unsen-v1-9-3-1` #144548528304)
 - **Homepage:** purana main page (12.12 landing 16-19 Dec homepage thi, phir hata di).
 - **Homepage sale section:** "Upto 35% Discount", 9 bundles + Wild bara card (Theme Editor se wapas aaya). Upar New Year banner.
+- **Bundle page videos:** 3 videos (Doran app, 'New Bundle Widget'), nayi review video pehle (30 Dec).
 - **Homepage SHOP ALL buttons:** Popular Collection, Upto 35%, Must-Have, Trending (har tab), Top products (30 Dec).
 - **Announcement bar:** FARA-FAMILY 10% code, Free Shipping (Rs 3,950+), 65+ stores.
 - **Menu:** "12.12 SALE" links band (`disabled`, delete nahi).
