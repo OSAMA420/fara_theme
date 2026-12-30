@@ -1,0 +1,12 @@
+{%- comment -%}
+  FA'RA: homepage sections ke neeche "SHOP ALL" button (theme ke "Top products" wale button jaisa).
+  Accepts: label, url (dono mein se koi khaali ho to kuch nahi dikhta)
+  Usage:   {%- render 'fara-shop-all', label: section.settings.shop_all_label, url: section.settings.shop_all_url -%}
+{%- endcomment -%}
+{%- if label != blank and url != blank -%}
+  {{ 'button-style.css' | asset_url | stylesheet_tag }}
+  <link href="{{ 'custom-effect.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+  <div class="fara-shop-all t4s-text-center" style="margin-top:30px">
+    <a class="t4s-viewall-btn t4s-btn t4s-btn-base t4s-btn-style-outline t4s-btn-size-2 t4s-btn-rounded-true t4s-btn-icon-true t4s-btn-color-dark t4s-btn-effect-rectangle-out" href="{{ url }}">{{ label | escape }} <svg class="t4s-btn-icon" viewBox="0 0 14 10" aria-hidden="true"><use xlink:href="#t4s-icon-btn"></use></svg></a>
+  </div>
+{%- endif -%}

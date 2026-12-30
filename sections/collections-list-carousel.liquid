@@ -79,6 +79,7 @@
 
         {%- endif -%}
     {{- html_layout[1] -}}
+    {%- render 'fara-shop-all', label: section.settings.shop_all_label, url: section.settings.shop_all_url -%}
   </div>
 {% schema %}
   {
@@ -86,6 +87,21 @@
     "tag": "section",
     "class": "t4s-section t4s_bk_flickity t4s-section-all t4s_tp_cdt t4s-carousel-collections t4s-oh",
     "settings": [
+      {
+        "type": "header",
+        "content": "Shop all button"
+      },
+      {
+        "type": "text",
+        "id": "shop_all_label",
+        "label": "Button text",
+        "default": "SHOP ALL"
+      },
+      {
+        "type": "url",
+        "id": "shop_all_url",
+        "label": "Button link"
+      },
       {
           "type": "select",
           "id": "show_on",

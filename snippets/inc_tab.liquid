@@ -122,7 +122,7 @@
   {%- endif -%} 
 </div>
   {% if use_pagination != "none" %}
-    {%- if paginate.pages > 1 -%}
+    {%- if paginate.pages > 1 or use_pagination == 'view-all' -%}
       <div class="t4s-prs-footer t4s-has-btn-{{ use_pagination }} {{ bk_stts.btns_pos }}">
         {%- if isLoadmore -%} 
           {%- if paginate.next.is_link -%}

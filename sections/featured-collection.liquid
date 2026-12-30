@@ -181,7 +181,7 @@
       {%- endif -%} 
     </div>
     {%- if use_pagination != "none" -%}
-      {%- if paginate.pages > 1 -%}
+      {%- if paginate.pages > 1 or use_pagination == 'view-all' -%}
         <div data-wrap-lm class="t4s-prs-footer t4s-has-btn-{{ use_pagination }} {{ se_stts.btns_pos }}" timeline hdt-reveal="slide-in">
           {%- if isLoadmore -%} 
             {%- if paginate.next.is_link -%}
